@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>天机 TIANJI · 全球华人预测市场</title>
+<meta name="description" content="天机 TIANJI：全球华人预测社区。华人议题华人开盘，每个盘口写死判定标准、判定来源与截止时间，用概率说话。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c09; --bg2:#0e110c; --panel:#141711; --panel2:#1a1e16; --line:#2a2f24;
+  --ink:#ede6d3; --muted:#a49d88; --faint:#6f6a59;
+  --gold:#c9a45c; --gold-soft:#e6cf9a; --gold-bg:#2b2312;
+  --yes:#4cb98a; --yes-bg:#12291c; --no:#d96a45; --no-bg:#331a10;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:38px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:20px;padding-right:20px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.up{color:var(--yes)} .down{color:var(--no)}
+::selection{background:var(--gold);color:#1c1607}
+header{position:sticky;top:0;z-index:40;background:rgba(10,12,9,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:18px;height:62px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
+.coin{width:38px;height:38px;flex:none}
+.brand b{font-family:var(--serif);font-size:20px;font-weight:900;letter-spacing:.16em;display:block;line-height:1.1}
+.brand span{font-size:9.5px;letter-spacing:.36em;color:var(--gold);font-weight:700}
+nav.main{display:flex;gap:2px;margin-left:4px;flex-wrap:nowrap}
+nav.main a{color:var(--muted);text-decoration:none;padding:8px 11px;border-radius:99px;font-size:13.5px;min-height:38px;display:inline-flex;align-items:center;white-space:nowrap}
+nav.main a:hover{color:var(--gold-soft)}
+.hright{margin-left:auto;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);border-radius:99px;padding:10px 22px;font-weight:700;text-decoration:none;font-size:14.5px}
+.btn.gold{background:linear-gradient(180deg,#d8b670,#b8913f);border-color:#b8913f;color:#1c1607}
+.btn.ghost-gold{border-color:var(--gold);color:var(--gold-soft);background:transparent}
+.btn:active{transform:translateY(1px)}
+.btn.small{padding:7px 16px;font-size:13.5px}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(720px 420px at 78% 26%,rgba(201,164,92,.14),transparent 65%),radial-gradient(520px 320px at 8% 90%,rgba(76,185,138,.06),transparent 60%),var(--bg2)}
+.hero-in{display:grid;grid-template-columns:1.18fr .82fr;gap:28px;align-items:center;padding-top:52px;padding-bottom:42px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.26em;color:var(--gold)}
+.kicker::before,.kicker::after{content:"";width:24px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(38px,6vw,64px);line-height:1.18;margin:16px 0 6px;letter-spacing:.03em}
+h1 .en{display:block;font-size:clamp(15px,2vw,20px);letter-spacing:.52em;color:var(--gold);font-weight:700;margin-top:10px}
+.slogan{font-family:var(--serif);font-size:clamp(19px,2.6vw,25px);font-weight:700;margin:14px 0 12px}
+.slogan em{font-style:normal;color:var(--gold-soft)}
+.lede{color:var(--muted);max-width:35em;margin:0 0 22px}
+.hero-cta{display:flex;gap:11px;flex-wrap:wrap}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.values div{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:rgba(20,23,17,.72)}
+.values b{font-family:var(--serif);font-size:15.5px;color:var(--gold-soft);display:block;margin-bottom:3px}
+.values span{font-size:12.5px;color:var(--muted);line-height:1.55;display:block}
+.compass{justify-self:center;width:min(340px,82vw);aspect-ratio:1}
+.compass svg{width:100%;height:100%}
+.spin{transform-origin:50% 50%;animation:spin 110s linear infinite}
+.spin-r{transform-origin:50% 50%;animation:spinr 75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion:reduce){.spin,.spin-r{animation:none}html{scroll-behavior:auto}}
+.strip{border-bottom:1px solid var(--line);background:var(--panel)}
+.strip-in{display:grid;grid-template-columns:repeat(5,1fr)}
+.strip-in div{padding:16px 18px;border-right:1px solid var(--line)}
+.strip-in div:last-child{border-right:0}
+.strip-in b{font-family:var(--mono);font-size:20px;color:var(--gold-soft);display:block;line-height:1.25}
+.strip-in span{font-size:12px;color:var(--muted)}
+.strip .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--yes);margin-right:6px;vertical-align:2px}
+section.block{padding:56px 0 6px}
+.sec-head{margin-bottom:20px}
+.sec-head .no{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.22em;font-weight:600}
+.sec-head h2{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);font-weight:900;margin:6px 0 8px;letter-spacing:.05em}
+.sec-head p{margin:0;color:var(--muted);max-width:48em;font-size:14.5px}
+.demo-tag{display:inline-block;border:1px solid var(--gold);color:var(--gold-soft);border-radius:6px;
+  padding:1px 9px;font-size:12px;font-weight:700;margin-left:10px;vertical-align:3px;letter-spacing:.08em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:7px 17px;font-size:13.5px;color:var(--muted)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#1c1607;font-weight:700}
+.chips .count{margin-left:auto;font-size:12.5px;color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:11px;
+  text-align:left;width:100%;transition:border-color .15s,transform .15s;color:var(--ink)}
+.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.card.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.card-top{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--faint);flex-wrap:wrap}
+.tag{font-weight:700;color:var(--gold-soft);background:var(--gold-bg);border-radius:6px;padding:2px 8px}
+.card-top .dl{margin-left:auto;font-family:var(--mono);font-size:11.5px}
+.card h3{font-size:15.5px;line-height:1.5;margin:0;font-weight:700;min-height:3em}
+.prob-row{display:flex;align-items:flex-end;gap:10px}
+.prob-row .big{font-family:var(--mono);font-size:29px;font-weight:600;line-height:1}
+.prob-row .big small{font-size:13px;color:var(--muted)}
+.prob-row .chg{font-family:var(--mono);font-size:12px;padding-bottom:3px}
+.prob-row svg{margin-left:auto;flex:none}
+.bar{display:block;height:8px;border-radius:99px;background:var(--no-bg);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2e8a63,var(--yes));border-radius:99px}
+.bar-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:-5px}
+.src{font-size:12px;color:var(--faint);line-height:1.55}
+.src b{color:var(--muted);font-weight:500}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:auto}
+.yn span{border-radius:11px;padding:10px;text-align:center;font-weight:700;font-size:14px}
+.yn .y{background:var(--yes-bg);color:var(--yes)} .yn .n{background:var(--no-bg);color:var(--no)}
+.card-foot{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--faint);border-top:1px dashed var(--line);padding-top:10px}
+.card-foot .num{color:var(--muted)}
+.detail{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.panel .card-top{margin-bottom:8px}
+.panel h3.q{font-family:var(--serif);font-size:23px;line-height:1.45;margin:0 0 10px;font-weight:900}
+.panel .desc{color:var(--muted);font-size:14.5px;margin:0}
+.chart-head{display:flex;align-items:baseline;gap:11px;margin:20px 0 6px;flex-wrap:wrap}
+.chart-head b{font-family:var(--mono);font-size:32px;color:var(--gold-soft)}
+.chart-head span{font-size:12.5px;color:var(--muted)}
+.fact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:16px}
+.fact-grid div{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px 14px}
+.fact-grid span{font-size:11.5px;color:var(--faint);display:block;letter-spacing:.06em}
+.fact-grid b{font-size:14px;color:var(--ink)}
+.rules{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px 17px;font-size:13.5px;margin-top:14px}
+.rules b{display:block;margin-bottom:4px;color:var(--gold-soft);font-family:var(--serif);font-size:15px}
+.rules p{margin:0;color:var(--muted)}
+.rules.edge{border-style:dashed}
+.trade h3{font-family:var(--serif);margin:0 0 4px;font-size:18px;font-weight:900}
+.trade .sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.side-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}
+.side-pick button{border-radius:13px;padding:14px;font-weight:700;border:2px solid transparent;font-size:15px;background:var(--panel2)}
+.side-pick .y{color:var(--yes)} .side-pick .n{color:var(--no)}
+.side-pick button.on.y{border-color:var(--yes);background:var(--yes-bg)}
+.side-pick button.on.n{border-color:var(--no);background:var(--no-bg)}
+.amt-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.amt-row button{border:1px solid var(--line);background:var(--panel2);border-radius:99px;padding:8px 16px;font-family:var(--mono);color:var(--muted)}
+.amt-row button.on{background:var(--gold);border-color:var(--gold);color:#1c1607;font-weight:700}
+.amt-input{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;padding:5px 16px;margin-bottom:15px;background:var(--bg2)}
+.amt-input input{border:0;background:none;outline:none;font-family:var(--mono);font-size:19px;width:100%;padding:8px 0;color:var(--ink)}
+.amt-input span{color:var(--muted);font-size:13px;flex:none}
+.calc{display:grid;gap:7px;font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.calc div{display:flex;justify-content:space-between;gap:12px}
+.calc b{color:var(--ink);font-family:var(--mono);text-align:right}
+.confirm{width:100%;background:linear-gradient(180deg,#d8b670,#b8913f);color:#1c1607;border:0;border-radius:14px;padding:15px;font-weight:700;font-size:16px}
+.confirm:disabled{opacity:.45;cursor:not-allowed}
+.trade-note{font-size:12px;color:var(--faint);text-align:center;margin:11px 0 0}
+.demo-pos{margin-top:15px;border-top:1px dashed var(--line);padding-top:13px;font-size:13.5px;color:var(--muted)}
+.demo-pos b{color:var(--gold-soft)}
+.comments{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.comments h4{font-family:var(--serif);font-size:16px;margin:0 0 12px;font-weight:900}
+.comment{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+.comment:last-of-type{border-bottom:0}
+.comment .body{flex:1;min-width:0}
+.comment .who{font-size:13px;font-weight:700}
+.comment .who span{font-weight:400;color:var(--faint);font-size:12px;margin-left:8px}
+.comment .who .side{font-weight:700;margin-left:8px;font-size:12px}
+.comment p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.comment-form{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+.comment-form input{flex:1;min-width:180px;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:11px 15px;outline:none}
+.comment-form input:focus{border-color:var(--gold)}
+.mech{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.mech-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.mech-card .glyph{width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:900;font-size:18px;color:var(--gold-soft);margin-bottom:13px;background:var(--gold-bg)}
+.mech-card h3{font-family:var(--serif);font-size:17.5px;margin:0 0 7px;font-weight:900}
+.mech-card p{margin:0;font-size:13.5px;color:var(--muted)}
+.flow{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.flow h3,.panel>h3.t{font-family:var(--serif);margin:0 0 6px;font-size:19px;font-weight:900}
+.flow .sub{color:var(--muted);font-size:13.5px;margin:0 0 20px;max-width:52em}
+.flow-steps{display:grid;grid-template-columns:repeat(5,1fr);align-items:stretch}
+.fstep{position:relative;padding:16px;background:var(--panel2);border:1px solid var(--line);border-radius:15px;margin-right:26px}
+.fstep:last-child{margin-right:0}
+.fstep::after{content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:17px;font-weight:700}
+.fstep:last-child::after{display:none}
+.fstep .n{font-family:var(--mono);font-size:11.5px;color:var(--gold);letter-spacing:.16em;font-weight:600}
+.fstep b{display:block;font-family:var(--serif);font-size:15.5px;margin:5px 0}
+.fstep p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.flow-note{margin-top:16px;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
+.flow-note b{color:var(--gold-soft)}
+.mech-2{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}
+.mech-2 .panel h3{font-family:var(--serif);font-size:17.5px;margin:0 0 9px;font-weight:900}
+.mech-2 .panel p{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.mech-2 .panel p:last-child{margin-bottom:0}
+.mech-2 ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:13.5px;color:var(--muted)}
+.mech-2 li{padding-left:18px;position:relative}
+.mech-2 li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--gold)}
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:16px}
+.pain{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.pain .q{font-family:var(--serif);font-size:17px;font-weight:900;margin:0 0 8px;line-height:1.5}
+.pain p{margin:0;font-size:13.5px;color:var(--muted)}
+.pain .fix{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--gold-soft)}
+.compare{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.cmp-row{display:grid;grid-template-columns:.72fr 1.14fr 1.14fr;border-bottom:1px solid var(--line)}
+.cmp-row:last-child{border-bottom:0}
+.cmp-row>div{padding:15px 18px;font-size:13.5px;color:var(--muted)}
+.cmp-row>div:first-child{font-family:var(--serif);font-weight:900;color:var(--ink);font-size:15px}
+.cmp-row>div:nth-child(2){background:rgba(201,164,92,.07);color:var(--ink);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.cmp-head>div{font-weight:700;font-size:13px;letter-spacing:.08em}
+.cmp-head>div:nth-child(2){color:var(--gold-soft)}
+.cmp-head>div:nth-child(3){color:var(--faint)}
+.board{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.rank{display:flex;align-items:center;gap:13px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.rank:last-child{border-bottom:0}
+.rank .no{font-family:var(--serif);font-weight:900;width:28px;text-align:center;color:var(--faint);font-size:16px;flex:none}
+.rank.top .no{color:var(--gold);font-size:19px}
+.mini-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:14px;flex:none;
+  border:1px solid var(--line);background:var(--panel2);color:var(--gold-soft)}
+.rank .who{flex:1;min-width:0}
+.rank .who b{display:block;font-size:14.5px}
+.rank .who span{font-size:12px;color:var(--muted)}
+.rank .pts{font-family:var(--mono);font-weight:600;text-align:right;color:var(--gold-soft);flex:none}
+.rank .pts span{display:block;font-size:11.5px;font-weight:400;color:var(--yes)}
+.how div{padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.how div:last-child{border-bottom:0}
+.how b{color:var(--ink)}
+.how h3{font-family:var(--serif);margin:0 0 8px;font-size:18px;font-weight:900;color:var(--ink)}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.phase{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative}
+.phase.now{border-color:var(--gold);box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.phase .step{font-family:var(--mono);font-size:11.5px;color:var(--gold);font-weight:600;letter-spacing:.2em}
+.phase h3{font-family:var(--serif);font-size:20px;margin:9px 0;font-weight:900}
+.phase p{margin:0 0 13px;font-size:13.5px;color:var(--muted)}
+.phase ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:13px;color:var(--muted)}
+.phase li{padding-left:19px;position:relative}
+.phase li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--gold)}
+.now-tag{position:absolute;top:-12px;right:16px;background:var(--gold);color:#1c1607;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 12px}
+.phase .when{margin-top:16px;padding-top:13px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--faint)}
+.wp{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start}
+.wp-cover{background:radial-gradient(420px 260px at 50% 0%,rgba(201,164,92,.2),transparent 70%),var(--panel);
+  border:1px solid var(--gold);border-radius:20px;padding:30px 26px;text-align:center}
+.wp-cover h3{font-family:var(--serif);font-size:26px;font-weight:900;margin:14px 0 6px;letter-spacing:.06em}
+.wp-cover .en{letter-spacing:.4em;color:var(--gold);font-size:11px;font-weight:700}
+.wp-cover p{color:var(--muted);font-size:13.5px;margin:14px auto 20px;max-width:26em}
+.wp-status{display:inline-block;border:1px solid var(--gold);color:var(--gold-soft);border-radius:99px;padding:4px 16px;font-size:12.5px;font-weight:700}
+.chapters{display:grid;gap:10px}
+.chapter{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.chapter button{width:100%;display:flex;align-items:center;gap:14px;background:none;border:0;padding:16px 18px;text-align:left}
+.chapter .cn{font-family:var(--mono);color:var(--gold);font-size:12.5px;font-weight:600;flex:none}
+.chapter b{font-family:var(--serif);font-size:16px;flex:1}
+.chapter .arrow{color:var(--gold);transition:transform .2s;flex:none}
+.chapter.open .arrow{transform:rotate(90deg)}
+.chapter .body{display:none;padding:0 18px 16px 52px;font-size:13.5px;color:var(--muted)}
+.chapter.open .body{display:block}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.faq-item button{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;padding:17px 19px;text-align:left;font-weight:700;font-size:15px}
+.faq-item button span{flex:1}
+.faq-item .arrow{color:var(--gold);transition:transform .2s;flex:none}
+.faq-item.open .arrow{transform:rotate(90deg)}
+.faq-item .body{display:none;padding:0 19px 17px;font-size:14px;color:var(--muted)}
+.faq-item.open .body{display:block}
+.suggest{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.suggest textarea{width:100%;border:1px solid var(--line);background:var(--bg2);border-radius:13px;padding:13px 15px;outline:none;resize:vertical;min-height:70px}
+.suggest textarea:focus{border-color:var(--gold)}
+.suggest label{font-size:13px;color:var(--muted);display:block;margin:0 0 7px;font-weight:700}
+.suggest .field{margin-bottom:14px}
+.topic-list{display:grid;gap:10px}
+.topic-item{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px 16px;font-size:13.5px}
+.topic-item b{display:block;font-size:14.5px;margin-bottom:2px}
+.topic-item span{color:var(--muted)}
+.join{margin:56px 0 0;border:1px solid var(--gold);border-radius:24px;padding:42px 30px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(560px 300px at 50% -10%,rgba(201,164,92,.18),transparent 70%),var(--panel)}
+.join h2{font-family:var(--serif);font-size:clamp(25px,4vw,36px);font-weight:900;margin:12px 0 10px}
+.join p{color:var(--muted);max-width:38em;margin:0 auto 22px}
+.join .handle{font-family:var(--mono);color:var(--gold-soft);font-size:17px;margin-bottom:22px}
+.join-cta{display:flex;gap:11px;justify-content:center;flex-wrap:wrap}
+.join .fine{font-size:12.5px;color:var(--faint);margin-top:20px;margin-bottom:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 42px;color:var(--faint);font-size:12.5px}
+footer .wrap{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);background:var(--gold);color:#1c1607;border-radius:13px;padding:13px 20px;
+  font-size:14px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1020px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .mech{grid-template-columns:repeat(2,1fr)}
+  .road{grid-template-columns:repeat(2,1fr)}
+  .flow-steps{grid-template-columns:1fr;gap:14px}
+  .fstep{margin-right:0}
+  .fstep::after{content:"↓";right:auto;left:24px;top:auto;bottom:-19px;transform:none}
+  nav.main a{padding:8px;font-size:13px}
+}
+@media (max-width:900px){nav.main{display:none}}
+@media (max-width:860px){
+  .hero-in{grid-template-columns:1fr;padding-top:38px;padding-bottom:34px}
+  .compass{width:min(240px,66vw);order:-1;margin-bottom:-4px}
+  .values{grid-template-columns:1fr}
+  .strip-in{grid-template-columns:repeat(2,1fr)}
+  .strip-in div{border-bottom:1px solid var(--line)}
+  .strip-in div:last-child{grid-column:span 2;border-bottom:0}
+  .detail,.board,.wp,.suggest,.mech-2,.pains{grid-template-columns:1fr}
+  .cmp-row{grid-template-columns:1fr}
+  .cmp-row>div{padding:10px 16px}
+  .cmp-row>div:first-child{padding-top:15px}
+  .cmp-row>div:nth-child(2){border-left:0;border-right:0}
+  .cmp-row>div:nth-child(3){padding-bottom:15px}
+  .cmp-head{display:none}
+  .cmp-row>div:nth-child(2)::before{content:"天机 · ";color:var(--gold);font-weight:700}
+  .cmp-row>div:nth-child(3)::before{content:"主流平台 · ";color:var(--faint);font-weight:700}
+}
+@media (max-width:560px){
+  .grid,.mech,.road{grid-template-columns:1fr}
+  .card h3{min-height:0}
+  .panel{padding:19px}
+  .join{padding:32px 20px}
+  .brand b{font-size:18px}
+  .fact-grid{grid-template-columns:1fr 1fr}
+  .chapter .body{padding-left:18px}
+  .chips .count{margin-left:0;width:100%}
+}
+
+/* language switcher */
+.hright{display:flex;align-items:center;gap:10px}
+.lang-switch{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--panel);flex:none}
+.lang-switch button{background:none;border:0;color:var(--muted);padding:7px 13px;font-size:13px;min-height:38px;line-height:1;white-space:nowrap}
+.lang-switch button:hover{color:var(--gold-soft)}
+.lang-switch button.on{background:var(--gold);color:#1c1607;font-weight:700}
+html[lang="zh-TW"]{--serif:"Noto Serif TC","Noto Serif SC","Songti TC",serif;--sans:"Noto Sans TC","Noto Sans SC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+html[lang="en"] .kicker{letter-spacing:.14em;font-size:11px}
+html[lang="en"] nav.main a{padding:8px 9px;font-size:13px}
+@media (max-width:860px){
+  html[lang="zh-TW"] .cmp-row>div:nth-child(2)::before{content:"天機 · "}
+  html[lang="zh-TW"] .cmp-row>div:nth-child(3)::before{content:"主流平台 · "}
+  html[lang="en"] .cmp-row>div:nth-child(2)::before{content:"TIANJI · "}
+  html[lang="en"] .cmp-row>div:nth-child(3)::before{content:"Mainstream · "}
+}
+@media (max-width:560px){
+  .hbar{gap:10px}
+  .hright{gap:8px}
+  .lang-switch button{padding:7px 9px;font-size:12.5px}
+  .btn.small{padding:7px 13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="#top" aria-label="天机 TIANJI">
+      <svg class="coin" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="var(--gold)" stroke-width="2.6"/>
+        <circle cx="24" cy="24" r="16.5" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".55"/>
+        <rect x="17.5" y="17.5" width="13" height="13" fill="var(--bg)" stroke="var(--gold)" stroke-width="2.2"/>
+      </svg>
+      <span><b>天机</b><span>TIANJI</span></span>
+    </a>
+    <nav class="main" aria-label="页面导航">
+      <a href="#markets">预测市场</a><a href="#mechanism">判定机制</a><a href="#compare">为什么天机</a>
+      <a href="#board">神预言家榜</a><a href="#roadmap">路线图</a><a href="#whitepaper">白皮书</a><a href="#faq">常见问题</a>
+    </nav>
+    <div class="hright"><div class="lang-switch" role="group" aria-label="语言 Language"><button type="button" data-lang="zh" class="on" aria-pressed="true" aria-label="简体中文">简体</button><button type="button" data-lang="tw" aria-pressed="false" aria-label="繁體中文">繁體</button><button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button></div><a class="btn gold small" href="#join">加入社区</a></div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div>
+      <span class="kicker">全球华人预测市场</span>
+      <h1>天机<span class="en">TIANJI</span></h1>
+      <p class="slogan">天机不可泄露，但你可以<em>参与预测</em>。</p>
+      <p class="lede">中美贸易休战续不续、国产大模型谁先登顶、平台抽成砍不砍、台风今年登陆几个——华人天天在聊的事，吵了半天没有定价。天机把这些议题开成盘口：每个盘口写死判定标准、判定来源和截止时间，用概率说话，全球华人一起定价未来。</p>
+      <div class="hero-cta">
+        <a class="btn gold" href="#markets">看看示例盘口</a>
+        <a class="btn ghost-gold" href="#mechanism">判定机制怎么运作</a>
+        <a class="btn" href="#whitepaper">白皮书大纲</a>
+      </div>
+      <div class="values">
+        <div><b>选题主权</b><span>华人议题华人开盘，政治、经济、AI、生活、文化，不再等别人替我们出题。</span></div>
+        <div><b>判定透明</b><span>开盘前写死判定四要素，规则就是合同；争议走公开挑战期，不靠庄家一句话。</span></div>
+        <div><b>社区定价</b><span>去中心化运行，全球华人共同定价；判断力强的人上榜被看见，战绩可查。</span></div>
+      </div>
+    </div>
+    <div class="compass" aria-hidden="true">
+      <svg viewBox="0 0 300 300" fill="none">
+        <g class="spin">
+          <circle cx="150" cy="150" r="143" stroke="var(--line)" stroke-width="1.5"/>
+          <circle cx="150" cy="150" r="119" stroke="var(--line)" stroke-dasharray="3 7"/>
+          <g id="ticks"></g>
+        </g>
+        <g class="spin-r">
+          <circle cx="150" cy="150" r="93" stroke="var(--gold)" stroke-width="1" opacity=".6"/>
+          <g id="yaos"></g>
+        </g>
+        <circle cx="150" cy="150" r="57" fill="var(--panel)" stroke="var(--gold)" stroke-width="1.2"/>
+        <rect x="136" y="136" width="28" height="28" fill="none" stroke="var(--gold)" stroke-width="1.4" opacity=".8"/>
+        <text x="150" y="128" text-anchor="middle" font-family="var(--serif)" font-weight="900" font-size="21" fill="var(--ink)" letter-spacing="5">天机</text>
+        <text x="150" y="188" text-anchor="middle" font-size="9.5" letter-spacing="5" fill="var(--gold)">TIANJI</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-label="演示数据概览">
+  <div class="wrap strip-in">
+    <div><b><span class="live"></span>14</b><span>示例盘口在跑（演示）</span></div>
+    <div><b>23,418</b><span>演示参与人次</span></div>
+    <div><b>100%</b><span>盘口判定规则开盘前公开</span></div>
+    <div><b>5 大类</b><span>政治 / 经济 / AI / 生活 / 文化</span></div>
+    <div><b>10,000 分</b><span>新人演示积分起步</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="block" id="markets">
+    <div class="sec-head">
+      <span class="no">01 · PREDICTION MARKETS</span>
+      <h2>华人选题预测市场<span class="demo-tag">示例 / 演示数据</span></h2>
+      <p>英文预测市场不做的题、中文社区吵不出结果的题，就是天机的盘口。以下概率、参与人数、成交量均为视觉演示，非真实行情。每个盘口都标注了判定来源——点任意盘口，下方详情同步切换，判定规则全文和边缘情况都写在那里。</p>
+    </div>
+    <div class="chips" id="catChips"></div>
+    <div class="grid" id="marketGrid"></div>
+  </section>
+
+  <section class="block" id="detail">
+    <div class="sec-head">
+      <span class="no">02 · MARKET DETAIL</span>
+      <h2>盘口详情<span class="demo-tag">演示</span></h2>
+      <p>概率走势、判定规则全文、边缘情况兜底、Yes / No 下注面板、社区评论——一个盘口该有的东西，这里都有。可以实际点一点，积分是演示用的，不涉及真实资金。</p>
+    </div>
+    <div class="detail">
+      <div class="panel" id="detailMain"></div>
+      <div class="panel trade" id="tradePanel"></div>
+    </div>
+  </section>
+
+  <section class="block" id="mechanism">
+    <div class="sec-head">
+      <span class="no">03 · RESOLUTION MECHANISM</span>
+      <h2>判定机制：先说清，再下注</h2>
+      <p>预测市场最怕的不是猜错，是输了不知道输在哪。天机研究了主流预测平台的判定逻辑，取其精华、去其糟粕：规则开盘前写死，争议公开处理，每一次判定都留档可查，攒的是信誉。</p>
+    </div>
+    <div class="mech">
+      <div class="mech-card"><div class="glyph">题</div><h3>判定问题</h3>
+        <p>问题必须一句话说清、答案只有「是 / 否」。模糊表述不许开盘：「会不会大涨」不行，「收盘是否站上 4,500 点」才行。</p></div>
+      <div class="mech-card"><div class="glyph">准</div><h3>判定标准</h3>
+        <p>什么算「是」、什么算「否」，开盘前逐条写明。阈值、口径、统计范围全部锁定，事后不许改口径。</p></div>
+      <div class="mech-card"><div class="glyph">源</div><h3>判定来源</h3>
+        <p>每个盘口指定最终公信结果路径：官方公告、权威机构数据、主流榜单。来源写死在盘口页，人人可查证。</p></div>
+      <div class="mech-card"><div class="glyph">限</div><h3>截止时间</h3>
+        <p>判定截止精确到日、必要时到时区。到期无结果即按规则判「否」或顺延，边缘情况提前写好兜底条款。</p></div>
+    </div>
+
+    <div class="flow">
+      <h3>乐观判定 + 挑战期：争议不靠庄家一句话</h3>
+      <p class="sub">借鉴成熟预言机的乐观判定思路：先提案、再公示、给足挑战时间。绝大多数盘口无争议快速结算；真有争议时，证据和复核过程全部公开。</p>
+      <div class="flow-steps">
+        <div class="fstep"><span class="n">STEP 1</span><b>事件到期</b><p>到达盘口截止时间，或判定来源已给出明确结果，盘口停止交易进入判定。</p></div>
+        <div class="fstep"><span class="n">STEP 2</span><b>提案判定</b><p>提案人按判定来源提交结果并附证据链接，同时押入保证金，为提案负责。</p></div>
+        <div class="fstep"><span class="n">STEP 3</span><b>公示挑战期</b><p>提案公开公示一段挑战期。任何人认为判定有误，都可押保证金发起挑战并提交反证。</p></div>
+        <div class="fstep"><span class="n">STEP 4</span><b>争议复核</b><p>被挑战的盘口进入复核：对照开盘时写死的规则与来源逐条核对，复核记录公开。</p></div>
+        <div class="fstep"><span class="n">STEP 5</span><b>最终结算</b><p>无挑战或复核完成即最终结算。判定错误一方的保证金按规则处理，记录永久留档。</p></div>
+      </div>
+      <p class="flow-note"><b>为什么这样设计：</b>创建者自判最容易引发不公投诉，代币大户投票又容易被资金左右。乐观判定把权力拆开——提案要押保证金、挑战人人可发起、复核只认开盘时写死的规则。先用积分保证金把流程练熟，信誉记录从第一天开始留档。</p>
+    </div>
+
+    <div class="mech-2">
+      <div class="panel">
+        <h3>流动性奖励：按质量发，不按成交量发</h3>
+        <p>冷启动期最怕没人挂单、盘口没深度。主流平台用流动性奖励解决这个问题，但按成交量发奖励会招来刷量。</p>
+        <ul>
+          <li>奖励看盘口质量：选题热度、报价紧密度、挂单时长</li>
+          <li>双边报价（Yes / No 都挂）权重更高，盘口越可用奖励越多</li>
+          <li>对倒刷量识别后取消奖励资格，规则提前公示</li>
+          <li>做市免费、吃单付费，鼓励大家把价格挂出来</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>开盘保证金：治烂选题</h3>
+        <p>谁都能开盘是社区活力的来源，但烂选题、判定不了的题会砸招牌。天机用保证金和复核两道闸：</p>
+        <ul>
+          <li>开盘需押保证金，判定四要素齐全才进入审核</li>
+          <li>问题无法判定、来源不可查的盘口直接退回</li>
+          <li>创建者必须披露自己在该盘口的持仓方向</li>
+          <li>盘口正常结算后保证金退回，恶意开盘没收</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="compare">
+    <div class="sec-head">
+      <span class="no">04 · WHY TIANJI</span>
+      <h2>为什么需要天机</h2>
+      <p>华人用户的痛点就三个：关心的议题没盘口、判定不透明怕庄家、中文社区没有定价权。天机的每一项设计，都是冲着这三个痛点去的。</p>
+    </div>
+    <div class="pains">
+      <div class="pain"><p class="q">「我们关心的事，没人开盘。」</p>
+        <p>主流预测平台的选题以美国政治、体育、娱乐为主。贸易休战、国产芯片、平台监管这些华人天天聊的事，在上面找不到盘口。</p>
+        <p class="fix">天机：选题主权在华人社区，时事选题当天开盘。</p></div>
+      <div class="pain"><p class="q">「输了都不知道输在哪。」</p>
+        <p>规则模糊、来源不明、判定争议靠平台或大户说了算——这是预测市场投诉最集中的地方，信誉就是这样耗光的。</p>
+        <p class="fix">天机：判定四要素开盘前写死，争议走公开挑战期。</p></div>
+      <div class="pain"><p class="q">「中文社区没有定价权。」</p>
+        <p>观点在中文社区吵得再热，也沉淀不成一个可查的概率。判断力强的人没有战绩记录，声音大的人占尽便宜。</p>
+        <p class="fix">天机：概率即观点，战绩上榜，判断力被看见、被定价。</p></div>
+    </div>
+    <div class="compare" role="table" aria-label="天机与主流预测平台对比">
+      <div class="cmp-row cmp-head"><div>对比项</div><div>天机 TIANJI</div><div>主流预测平台</div></div>
+      <div class="cmp-row"><div>选题</div><div>华人议题优先：中美关系、国产 AI、平台监管、汇率房价、文化生活</div><div>以美国政治、体育、娱乐选题为主，华人议题稀少</div></div>
+      <div class="cmp-row"><div>判定透明度</div><div>判定四要素开盘前写死并公开，边缘情况附兜底条款</div><div>规则详略不一，争议时解释权常在平台一方</div></div>
+      <div class="cmp-row"><div>争议处理</div><div>乐观判定 + 公示挑战期，人人可押保证金挑战，复核记录公开</div><div>或靠代币持有者投票，或靠创建者自判，易引发不公争议</div></div>
+      <div class="cmp-row"><div>语言与社区</div><div>全中文界面与社区，选题、评论、复盘都在中文语境里</div><div>英文界面与社区，中文用户参与门槛高</div></div>
+      <div class="cmp-row"><div>奖励机制</div><div>流动性奖励按盘口质量发，防刷量；开盘押保证金治烂选题</div><div>奖励多与成交量挂钩，刷量与假数据屡见不鲜</div></div>
+      <div class="cmp-row"><div>冷启动方式</div><div>先社区、后平台：积分模拟盘练判断，判定信誉从第一天留档</div><div>多为平台先行，社区与信誉后补</div></div>
+    </div>
+  </section>
+
+  <section class="block" id="board">
+    <div class="sec-head">
+      <span class="no">05 · LEADERBOARD</span>
+      <h2>神预言家排行榜<span class="demo-tag">示意榜单</span></h2>
+      <p>猜对一次是运气，长期猜对是本事。榜单按预测收益与命中率排，让真正有判断力的人被看见——这也是天机和「吵架定输赢」最大的区别。</p>
+    </div>
+    <div class="board">
+      <div class="panel"><h3 class="t">本周神预言家</h3><div id="rankList"></div></div>
+      <div class="panel how">
+        <h3>怎么上榜</h3>
+        <div><b>新人 10,000 演示积分起步</b>，在示例盘口里练判断，不涉及真实资金。</div>
+        <div><b>只比收益与命中率，不比下注量</b>，防止刷量；盘口结算后才计入成绩。</div>
+        <div><b>每个盘口的判定记录公开可查</b>，上榜靠的是可验证的战绩，不是嗓门。</div>
+        <div><b>周榜前十进「天机阁」</b>，战绩在 X 账号同步展示，社区一起见证。</div>
+        <div>正式规则随积分模拟盘上线公布，以届时公告为准。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="roadmap">
+    <div class="sec-head">
+      <span class="no">06 · ROADMAP</span>
+      <h2>路线图：四步走</h2>
+      <p>不一上来就做平台。先聚人、再练兵、后共建、再上线，每一步都验证一件事：有没有人真的想玩、判定信誉能不能攒起来。</p>
+    </div>
+    <div class="road">
+      <div class="phase now"><span class="now-tag">正在进行</span>
+        <span class="step">PHASE 01</span><h3>社区预热</h3>
+        <p>先把人聚起来，验证华人预测选题有没有人看、有人吵、有人转发。</p>
+        <ul>
+          <li>天机 TIANJI 品牌与 X 账号立起来</li>
+          <li>每天发布时事盘口帖，写死判定标准与来源</li>
+          <li>预测方法论与复盘内容建立专业度</li>
+          <li>征集社区想玩的盘口选题</li>
+          <li>判定信誉记录从第一天开始留档</li>
+        </ul>
+        <div class="when">验证目标：粉丝与互动跑出真实需求</div>
+      </div>
+      <div class="phase">
+        <span class="step">PHASE 02</span><h3>积分模拟盘</h3>
+        <p>用积分把完整流程跑通：开盘、交易、判定、挑战、结算、排行榜。</p>
+        <ul>
+          <li>积分模拟盘开放，新人积分起步</li>
+          <li>乐观判定 + 挑战期用积分保证金练流程</li>
+          <li>神预言家排行榜上线，战绩公开</li>
+          <li>流动性奖励按质量发放的规则试运行</li>
+          <li>核心用户参与选题与规则共创</li>
+        </ul>
+        <div class="when">验证目标：有人留存、判定零重大争议</div>
+      </div>
+      <div class="phase">
+        <span class="step">PHASE 03</span><h3>白皮书与共建</h3>
+        <p>机制与数据都站得住之后，把完整方案写进白皮书，与社区一起建设。</p>
+        <ul>
+          <li>白皮书正式发布：机制、治理、经济模型</li>
+          <li>独立站与域名上线</li>
+          <li>社区共建计划公布，核心贡献者确权</li>
+          <li>判定预言机方案定型并公开测试</li>
+        </ul>
+        <div class="when">验证目标：社区共识与共建意愿</div>
+      </div>
+      <div class="phase">
+        <span class="step">PHASE 04</span><h3>平台上线</h3>
+        <p>社区、信誉、机制都就绪之后，正式平台上线，华人选题盘口长期运营。</p>
+        <ul>
+          <li>去中心化预测市场平台正式发布</li>
+          <li>判定规则与结算记录全公开、可审计</li>
+          <li>神预言家体系与社区治理运行</li>
+          <li>全球华人选题持续扩展</li>
+        </ul>
+        <div class="when">验证目标：流动性与长期运营</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="whitepaper">
+    <div class="sec-head">
+      <span class="no">07 · WHITEPAPER</span>
+      <h2>白皮书</h2>
+      <p>我们通读了主流预测平台与预言机的机制文档，把借鉴什么、避开什么都想清楚了再动笔。白皮书撰写中，先公开大纲——点开每一章看它要回答什么问题。</p>
+    </div>
+    <div class="wp">
+      <div class="wp-cover">
+        <svg class="coin" viewBox="0 0 48 48" aria-hidden="true" style="width:52px;height:52px">
+          <circle cx="24" cy="24" r="21" fill="none" stroke="var(--gold)" stroke-width="2.6"/>
+          <circle cx="24" cy="24" r="16.5" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".55"/>
+          <rect x="17.5" y="17.5" width="13" height="13" fill="none" stroke="var(--gold)" stroke-width="2.2"/>
+        </svg>
+        <h3>天机白皮书</h3>
+        <div class="en">TIANJI WHITEPAPER</div>
+        <p>全球华人预测市场：选题主权、判定透明、社区定价。机制先行，信誉为本。</p>
+        <span class="wp-status">撰写中 · 大纲先行公开</span>
+        <p style="margin:18px auto 0;font-size:12.5px;color:var(--faint)">正式版发布后在此页提供全文。关注 X 账号获取发布时间。</p>
+      </div>
+      <div class="chapters" id="chapterList"></div>
+    </div>
+  </section>
+
+  <section class="block" id="suggest">
+    <div class="sec-head">
+      <span class="no">08 · TOPIC SUGGESTION</span>
+      <h2>你想玩什么盘口？</h2>
+      <p>天机的选题来自社区。写下你最想预测的华人议题，最好顺带想好「拿什么判定」——能判定的题，才是好题。本页为演示，提交后生成一条选题卡，可复制去 X 留言。</p>
+    </div>
+    <div class="suggest">
+      <div class="panel">
+        <div class="field"><label for="topicQ">盘口问题（一句话，能判是 / 否）</label>
+          <textarea id="topicQ" placeholder="例：2027 年国产新能源车销量是否超过 1,500 万辆？"></textarea></div>
+        <div class="field"><label for="topicSrc">判定来源（拿什么结果判定）</label>
+          <textarea id="topicSrc" placeholder="例：中汽协公布的年度销量数据" style="min-height:52px"></textarea></div>
+        <button class="btn gold" id="topicBtn" style="width:100%">生成选题卡（演示）</button>
+        <p class="trade-note">演示功能，不会发送到服务器；复制后到 X 账号留言即可参与征集。</p>
+      </div>
+      <div>
+        <div class="topic-list" id="topicList">
+          <div class="topic-item"><b>社区已征集示例：国产短剧海外收入 2027 年是否翻倍？</b><span>判定来源：主流行业研究报告口径（待写死）</span></div>
+          <div class="topic-item"><b>社区已征集示例：中国航天 2027 年发射次数是否破百？</b><span>判定来源：中国航天科技集团官方公布数据</span></div>
+          <div class="topic-item"><b>社区已征集示例：豆包月活 2027 年是否超过 DeepSeek？</b><span>判定来源：第三方应用数据平台月活口径（待写死）</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="sec-head">
+      <span class="no">09 · FAQ</span>
+      <h2>常见问题</h2>
+      <p>新来的朋友最常问的几件事，一次说清。还有问题，去 X 账号留言或私信。</p>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </section>
+
+  <section class="join" id="join">
+    <svg class="coin" viewBox="0 0 48 48" aria-hidden="true" style="width:46px;height:46px">
+      <circle cx="24" cy="24" r="21" fill="none" stroke="var(--gold)" stroke-width="2.6"/>
+      <rect x="17.5" y="17.5" width="13" height="13" fill="none" stroke="var(--gold)" stroke-width="2.2"/>
+    </svg>
+    <h2>天机已开，缺你一票</h2>
+    <p>我们正在 X 上预热：每天发布华人时事盘口，每个盘口写死判定标准、判定来源和截止时间。关注账号，留言你最想玩的盘口，和全球华人一起用概率说话。</p>
+    <p class="handle">@LeeRichard53749</p>
+    <div class="join-cta">
+      <button class="btn gold" id="copyHandle">复制 X 账号去关注</button>
+      <a class="btn ghost-gold" href="#markets">先逛逛示例盘口</a>
+      <a class="btn" href="#suggest">提一个盘口选题</a>
+    </div>
+    <p class="fine">本页为品牌与产品视觉演示：盘口概率、参与人数、榜单均为示例数据，不构成任何投资建议。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>天机 TIANJI · 全球华人预测市场</span>
+    <span>选题主权 · 判定透明 · 社区定价</span>
+    <span>天机不可泄露，但你可以参与预测。</span>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var fmt=function(n){return Math.round(n).toLocaleString("zh-CN")};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* 三语词典：原文（简体） -> [繁體, English]；品牌名「天机 TIANJI」保留 */
+var LANG="zh";
+var I18N={"10,000 分":["10,000 分","10,000 pts"],"5 大类":["5 大類","5 categories"],"。":["。","."],"中美贸易休战续不续、国产大模型谁先登顶、平台抽成砍不砍、台风今年登陆几个——华人天天在聊的事，吵了半天没有定价。天机把这些议题开成盘口：每个盘口写死判定标准、判定来源和截止时间，用概率说话，全球华人一起定价未来。":["中美貿易休戰續不續、國產大模型誰先登頂、平台抽成砍不砍、颱風今年登陸幾個——華人天天在聊的事，吵了半天沒有定價。天機把這些議題開成盤口：每個盤口寫死判定標準、判定來源和截止時間，用機率說話，全球華人一起定價未來。","Will the US–China trade truce be extended? Which Chinese AI model tops the charts first? Will platform commissions get capped? How many typhoons make landfall this year? Chinese communities debate these daily, but nothing prices them. TIANJI turns them into markets: every market fixes its resolution criteria, source and deadline before trading opens, and Chinese people worldwide price the future together."],"为什么天机":["為什麼天機","Why TIANJI"],"为什么这样设计：":["為什麼這樣設計：","Why this design: "],"乐观判定 + 挑战期：争议不靠庄家一句话":["樂觀判定 + 挑戰期：爭議不靠莊家一句話","Optimistic resolution + challenge period: no single house call"],"争议复核":["爭議覆核","Dispute review"],"事件到期":["事件到期","Event deadline"],"什么算「是」、什么算「否」，开盘前逐条写明。阈值、口径、统计范围全部锁定，事后不许改口径。":["什麼算「是」、什麼算「否」，開盤前逐條寫明。閾值、口徑、統計範圍全部鎖定，事後不許改口徑。","What counts as Yes and what counts as No, spelled out line by line before trading opens. Thresholds, definitions and scope are locked — no redefining after the fact."],"借鉴成熟预言机的乐观判定思路：先提案、再公示、给足挑战时间。绝大多数盘口无争议快速结算；真有争议时，证据和复核过程全部公开。":["借鑑成熟預言機的樂觀判定思路：先提案、再公示、給足挑戰時間。絕大多數盤口無爭議快速結算；真有爭議時，證據和覆核過程全部公開。","Borrowed from mature oracle design: propose first, publish it, and leave real time to challenge. Most markets settle quickly with no dispute; when one arises, the evidence and the review are fully public."],"做市免费、吃单付费，鼓励大家把价格挂出来":["做市免費、吃單付費，鼓勵大家把價格掛出來","Making is free, taking pays a fee — an incentive to post prices"],"全球华人预测市场":["全球華人預測市場","GLOBAL CHINESE PREDICTION MARKET"],"公示挑战期":["公示挑戰期","Public challenge period"],"冷启动期最怕没人挂单、盘口没深度。主流平台用流动性奖励解决这个问题，但按成交量发奖励会招来刷量。":["冷啟動期最怕沒人掛單、盤口沒深度。主流平台用流動性獎勵解決這個問題，但按成交量發獎勵會招來刷量。","Cold start dies without orders on the book. Mainstream platforms use liquidity rewards to fix that — but paying by volume invites wash trading."],"创建者必须披露自己在该盘口的持仓方向":["創建者必須披露自己在該盤口的持倉方向","Creators must disclose which side they hold in their own market"],"创建者自判最容易引发不公投诉，代币大户投票又容易被资金左右。乐观判定把权力拆开——提案要押保证金、挑战人人可发起、复核只认开盘时写死的规则。先用积分保证金把流程练熟，信誉记录从第一天开始留档。":["創建者自判最容易引發不公投訴，代幣大戶投票又容易被資金左右。樂觀判定把權力拆開——提案要押保證金、挑戰人人可發起、覆核只認開盤時寫死的規則。先用積分保證金把流程練熟，信譽記錄從第一天開始留檔。","Creator-resolved markets draw the most fairness complaints, and token-holder voting bends toward whoever holds the most. Optimistic resolution splits the power: proposing requires a bond, anyone can challenge, and review answers only to the rules fixed at open. We will rehearse the whole flow with points bonds first, archiving the credibility record from day one."],"判定截止精确到日、必要时到时区。到期无结果即按规则判「否」或顺延，边缘情况提前写好兜底条款。":["判定截止精確到日、必要時到時區。到期無結果即按規則判「否」或順延，邊緣情況提前寫好兜底條款。","Deadlines are precise to the day, and to the timezone when it matters. If no result arrives in time, the market resolves No or extends exactly as the pre-written edge-case clauses say."],"判定机制":["判定機制","Resolution"],"判定机制怎么运作":["判定機制怎麼運作","How resolution works"],"判定机制：先说清，再下注":["判定機制：先說清，再下注","Resolution: rules first, then trading"],"判定来源":["判定來源","The source"],"判定标准":["判定標準","The criteria"],"判定透明":["判定透明","Transparent resolution"],"判定问题":["判定問題","The question"],"到达盘口截止时间，或判定来源已给出明确结果，盘口停止交易进入判定。":["到達盤口截止時間，或判定來源已給出明確結果，盤口停止交易進入判定。","The deadline arrives, or the resolution source publishes a clear result. Trading stops and resolution begins."],"加入社区":["加入社區","Join"],"华人议题华人开盘，政治、经济、AI、生活、文化，不再等别人替我们出题。":["華人議題華人開盤，政治、經濟、AI、生活、文化，不再等別人替我們出題。","Chinese topics, opened by Chinese people — politics, economy, AI, life and culture. No more waiting for someone else to set the questions."],"华人选题预测市场":["華人選題預測市場","Prediction markets on Chinese topics"],"去中心化运行，全球华人共同定价；判断力强的人上榜被看见，战绩可查。":["去中心化運行，全球華人共同定價；判斷力強的人上榜被看見，戰績可查。","Run in a decentralized way and priced by the global Chinese community. Sharp forecasters rise on the leaderboard, with track records anyone can check."],"参与预测":["參與預測","take a position"],"双边报价（Yes / No 都挂）权重更高，盘口越可用奖励越多":["雙邊報價（Yes / No 都掛）權重更高，盤口越可用獎勵越多","Two-sided quotes (Yes and No) weigh more — the more usable the market, the higher the reward"],"天机 TIANJI · 全球华人预测市场":["天機 TIANJI · 全球華人預測市場","天机 TIANJI · The Global Chinese Prediction Market"],"天机 TIANJI：全球华人预测社区。华人议题华人开盘，每个盘口写死判定标准、判定来源与截止时间，用概率说话。":["天機 TIANJI：全球華人預測社區。華人議題華人開盤，每個盤口寫死判定標準、判定來源與截止時間，用機率說話。","天机 TIANJI: a prediction community for Chinese people worldwide. Chinese topics, opened by the community — every market fixes its resolution criteria, source and deadline up front, and lets probability do the talking."],"天机不可泄露，但你可以":["天機不可洩露，但你可以","The future keeps its secrets — but you can "],"奖励看盘口质量：选题热度、报价紧密度、挂单时长":["獎勵看盤口品質：選題熱度、報價緊密度、掛單時長","Rewards follow market quality: topic demand, quote tightness, time on book"],"对倒刷量识别后取消奖励资格，规则提前公示":["對倒刷量識別後取消獎勵資格，規則提前公示","Detected wash trading loses reward eligibility, under rules published in advance"],"常见问题":["常見問題","FAQ"],"开盘保证金：治烂选题":["開盤保證金：治爛選題","Creator bonds: a cure for junk topics"],"开盘前写死判定四要素，规则就是合同；争议走公开挑战期，不靠庄家一句话。":["開盤前寫死判定四要素，規則就是合同；爭議走公開挑戰期，不靠莊家一句話。","Four resolution elements fixed before trading opens. The rules are the contract; disputes go through a public challenge period, never one house decision."],"开盘需押保证金，判定四要素齐全才进入审核":["開盤需押保證金，判定四要素齊全才進入審核","Creating a market requires a bond; all four resolution elements must be complete before review"],"截止时间":["截止時間","The deadline"],"提案人按判定来源提交结果并附证据链接，同时押入保证金，为提案负责。":["提案人按判定來源提交結果並附證據連結，同時押入保證金，為提案負責。","A proposer submits the outcome with evidence links from the resolution source, and stakes a bond behind the proposal."],"提案公开公示一段挑战期。任何人认为判定有误，都可押保证金发起挑战并提交反证。":["提案公開公示一段挑戰期。任何人認為判定有誤，都可押保證金發起挑戰並提交反證。","The proposal sits in public for a challenge period. Anyone who believes it is wrong can stake a bond, challenge it, and submit counter-evidence."],"提案判定":["提案判定","Proposed outcome"],"政治 / 经济 / AI / 生活 / 文化":["政治 / 經濟 / AI / 生活 / 文化","Politics / Economy / AI / Life / Culture"],"新人演示积分起步":["新人演示積分起步","demo points for every newcomer"],"无挑战或复核完成即最终结算。判定错误一方的保证金按规则处理，记录永久留档。":["無挑戰或覆核完成即最終結算。判定錯誤一方的保證金按規則處理，記錄永久留檔。","No challenge, or review complete — the market settles for good. The losing side's bond is handled by the rules, and the record stays archived."],"最终结算":["最終結算","Final settlement"],"概率走势、判定规则全文、边缘情况兜底、Yes / No 下注面板、社区评论——一个盘口该有的东西，这里都有。可以实际点一点，积分是演示用的，不涉及真实资金。":["機率走勢、判定規則全文、邊緣情況兜底、Yes / No 下注面板、社區評論——一個盤口該有的東西，這裡都有。可以實際點一點，積分是演示用的，不涉及真實資金。","Probability chart, full resolution rules, edge-case clauses, a Yes / No trade panel and community comments — everything a market should have. Go ahead and click around: the points are for demo only, no real money involved."],"每个盘口指定最终公信结果路径：官方公告、权威机构数据、主流榜单。来源写死在盘口页，人人可查证。":["每個盤口指定最終公信結果路徑：官方公告、權威機構數據、主流榜單。來源寫死在盤口頁，人人可查證。","Every market names its authoritative result path: an official announcement, data from a recognized institution, or a mainstream ranking. The source is fixed on the market page for anyone to verify."],"流动性奖励：按质量发，不按成交量发":["流動性獎勵：按品質發，不按成交量發","Liquidity rewards: paid for quality, not volume"],"演示":["演示","Demo"],"演示参与人次":["演示參與人次","demo participants"],"演示数据概览":["演示數據概覽","Demo data overview"],"白皮书":["白皮書","Whitepaper"],"白皮书大纲":["白皮書大綱","Whitepaper outline"],"盘口判定规则开盘前公开":["盤口判定規則開盤前公開","of markets publish resolution rules before trading"],"盘口正常结算后保证金退回，恶意开盘没收":["盤口正常結算後保證金退回，惡意開盤沒收","Bonds are returned after clean settlement, and forfeited for bad-faith markets"],"盘口详情":["盤口詳情","Market detail"],"看看示例盘口":["看看示例盤口","Browse sample markets"],"示例 / 演示数据":["示例 / 演示數據","Sample / demo data"],"示例盘口在跑（演示）":["示例盤口在跑（演示）","sample markets running (demo)"],"社区定价":["社區定價","Community pricing"],"神预言家榜":["神預言家榜","Oracles"],"英文预测市场不做的题、中文社区吵不出结果的题，就是天机的盘口。以下概率、参与人数、成交量均为视觉演示，非真实行情。每个盘口都标注了判定来源——点任意盘口，下方详情同步切换，判定规则全文和边缘情况都写在那里。":["英文預測市場不做的題、中文社區吵不出結果的題，就是天機的盤口。以下機率、參與人數、成交量均為視覺演示，非真實行情。每個盤口都標註了判定來源——點任意盤口，下方詳情同步切換，判定規則全文和邊緣情況都寫在那裡。","The questions English-language markets won't list, and the ones Chinese communities argue about without ever settling — those are TIANJI markets. Probabilities, participant counts and volumes below are visual demo data, not real prices. Every market names its resolution source; click any market and the detail view below updates with the full rules and edge cases."],"被挑战的盘口进入复核：对照开盘时写死的规则与来源逐条核对，复核记录公开。":["被挑戰的盤口進入覆核：對照開盤時寫死的規則與來源逐條核對，覆核記錄公開。","A challenged market goes to review: checked line by line against the rules and source fixed at open, with the review record published."],"谁都能开盘是社区活力的来源，但烂选题、判定不了的题会砸招牌。天机用保证金和复核两道闸：":["誰都能開盤是社區活力的來源，但爛選題、判定不了的題會砸招牌。天機用保證金和覆核兩道閘：","Anyone-can-create keeps a community alive, but junk topics and unresolvable questions destroy trust. TIANJI uses two gates — a bond and a review:"],"路线图":["路線圖","Roadmap"],"选题主权":["選題主權","Topic sovereignty"],"问题必须一句话说清、答案只有「是 / 否」。模糊表述不许开盘：「会不会大涨」不行，「收盘是否站上 4,500 点」才行。":["問題必須一句話說清、答案只有「是 / 否」。模糊表述不許開盤：「會不會大漲」不行，「收盤是否站上 4,500 點」才行。","One sentence, answerable only Yes or No. Vague wording doesn't open: “will it surge?” is rejected; “does it close at or above 4,500?” is a market."],"问题无法判定、来源不可查的盘口直接退回":["問題無法判定、來源不可查的盤口直接退回","Questions that can't be resolved, or sources that can't be checked, are sent straight back"],"页面导航":["頁面導航","Page navigation"],"预测市场":["預測市場","Markets"],"预测市场最怕的不是猜错，是输了不知道输在哪。天机研究了主流预测平台的判定逻辑，取其精华、去其糟粕：规则开盘前写死，争议公开处理，每一次判定都留档可查，攒的是信誉。":["預測市場最怕的不是猜錯，是輸了不知道輸在哪。天機研究了主流預測平台的判定邏輯，取其精華、去其糟粕：規則開盤前寫死，爭議公開處理，每一次判定都留檔可查，攢的是信譽。","The worst outcome in a prediction market isn't guessing wrong — it's losing without knowing why. We studied how mainstream platforms resolve markets and kept what works: rules fixed before trading opens, disputes handled in public, every resolution archived and checkable. That record is the reputation."],"「中文社区没有定价权。」":["「中文社區沒有定價權。」","“Chinese communities have no pricing power.”"],"「我们关心的事，没人开盘。」":["「我們關心的事，沒人開盤。」","“Nobody opens markets on what we care about.”"],"「输了都不知道输在哪。」":["「輸了都不知道輸在哪。」","“I lost and don't even know why.”"],"不一上来就做平台。先聚人、再练兵、后共建、再上线，每一步都验证一件事：有没有人真的想玩、判定信誉能不能攒起来。":["不一上來就做平台。先聚人、再練兵、後共建、再上線，每一步都驗證一件事：有沒有人真的想玩、判定信譽能不能攢起來。","No platform on day one. Gather people first, then train, then build together, then launch — each step verifies one thing: do people actually want this, and can resolution credibility accumulate?"],"为什么需要天机":["為什麼需要天機","Why TIANJI needs to exist"],"主流预测平台":["主流預測平台","Mainstream platforms"],"主流预测平台的选题以美国政治、体育、娱乐为主。贸易休战、国产芯片、平台监管这些华人天天聊的事，在上面找不到盘口。":["主流預測平台的選題以美國政治、體育、娛樂為主。貿易休戰、國產晶片、平台監管這些華人天天聊的事，在上面找不到盤口。","Mainstream platforms list mostly US politics, sports and entertainment. Trade truces, Chinese chips, platform regulation — the things Chinese communities discuss daily — have no markets there."],"乐观判定 + 公示挑战期，人人可押保证金挑战，复核记录公开":["樂觀判定 + 公示挑戰期，人人可押保證金挑戰，覆核記錄公開","Optimistic resolution plus a public challenge period; anyone can stake a bond to challenge, and reviews are published"],"乐观判定 + 挑战期用积分保证金练流程":["樂觀判定 + 挑戰期用積分保證金練流程","Rehearse optimistic resolution and challenges with points bonds"],"争议处理":["爭議處理","Disputes"],"以美国政治、体育、娱乐选题为主，华人议题稀少":["以美國政治、體育、娛樂選題為主，華人議題稀少","Mostly US politics, sports and entertainment; Chinese topics are rare"],"你想玩什么盘口？":["你想玩什麼盤口？","What market do you want to trade?"],"例：2027 年国产新能源车销量是否超过 1,500 万辆？":["例：2027 年國產新能源車銷量是否超過 1,500 萬輛？","e.g. Will China's new-energy vehicle sales exceed 15 million in 2027?"],"例：中汽协公布的年度销量数据":["例：中汽協公布的年度銷量數據","e.g. Annual sales data published by CAAM"],"先把人聚起来，验证华人预测选题有没有人看、有人吵、有人转发。":["先把人聚起來，驗證華人預測選題有沒有人看、有人吵、有人轉發。","Gather the crowd first and verify that Chinese-topic markets get watched, argued over and shared."],"先社区、后平台：积分模拟盘练判断，判定信誉从第一天留档":["先社區、後平台：積分模擬盤練判斷，判定信譽從第一天留檔","Community first, platform later: points markets to train judgment, resolution credibility archived from day one"],"先逛逛示例盘口":["先逛逛示例盤口","Browse sample markets first"],"全中文界面与社区，选题、评论、复盘都在中文语境里":["全中文介面與社區，選題、評論、復盤都在中文語境裡","A fully Chinese-language interface and community — topics, comments and post-mortems all in Chinese context"],"全球华人选题持续扩展":["全球華人選題持續擴展","Global Chinese topics keep expanding"],"全球华人预测市场：选题主权、判定透明、社区定价。机制先行，信誉为本。":["全球華人預測市場：選題主權、判定透明、社區定價。機制先行，信譽為本。","The global Chinese prediction market: topic sovereignty, transparent resolution, community pricing. Mechanism first, credibility at the core."],"冷启动方式":["冷啟動方式","Cold start"],"判定信誉记录从第一天开始留档":["判定信譽記錄從第一天開始留檔","Resolution credibility record archived from day one"],"判定四要素开盘前写死并公开，边缘情况附兜底条款":["判定四要素開盤前寫死並公開，邊緣情況附兜底條款","Four resolution elements fixed and published before trading opens, with edge-case clauses attached"],"判定来源（拿什么结果判定）":["判定來源（拿什麼結果判定）","Resolution source (what result settles it)"],"判定来源：中国航天科技集团官方公布数据":["判定來源：中國航天科技集團官方公布數據","Resolution source: official data from CASC"],"判定来源：主流行业研究报告口径（待写死）":["判定來源：主流行業研究報告口徑（待寫死）","Resolution source: mainstream industry research definition (to be fixed)"],"判定来源：第三方应用数据平台月活口径（待写死）":["判定來源：第三方應用數據平台月活口徑（待寫死）","Resolution source: third-party app-data MAU definition (to be fixed)"],"判定规则与结算记录全公开、可审计":["判定規則與結算記錄全公開、可審計","Resolution rules and settlement records fully public and auditable"],"判定透明度":["判定透明度","Resolution transparency"],"判定预言机方案定型并公开测试":["判定預言機方案定型並公開測試","Resolution oracle design finalized and publicly tested"],"华人用户的痛点就三个：关心的议题没盘口、判定不透明怕庄家、中文社区没有定价权。天机的每一项设计，都是冲着这三个痛点去的。":["華人用戶的痛點就三個：關心的議題沒盤口、判定不透明怕莊家、中文社區沒有定價權。天機的每一項設計，都是衝著這三個痛點去的。","Chinese users have three pain points: no markets on the topics they care about, opaque resolution they can't trust, and no pricing power for Chinese-language communities. Every TIANJI design choice targets one of the three."],"华人议题优先：中美关系、国产 AI、平台监管、汇率房价、文化生活":["華人議題優先：中美關係、國產 AI、平台監管、匯率房價、文化生活","Chinese topics first: US–China relations, Chinese AI, platform regulation, exchange rates, housing, culture and daily life"],"去中心化预测市场平台正式发布":["去中心化預測市場平台正式發布","Decentralized prediction-market platform officially released"],"只比收益与命中率，不比下注量":["只比收益與命中率，不比下注量","Ranked on returns and hit rate, not bet size"],"周榜前十进「天机阁」":["周榜前十進「天機閣」","The weekly top ten enter the Tianji Pavilion"],"复制 X 账号去关注":["複製 X 帳號去關注","Copy our X handle"],"多为平台先行，社区与信誉后补":["多為平台先行，社區與信譽後補","Usually platform first, with community and credibility bolted on after"],"天机 TIANJI 品牌与 X 账号立起来":["天機 TIANJI 品牌與 X 帳號立起來","Establish the 天机 TIANJI brand and X account"],"天机不可泄露，但你可以参与预测。":["天機不可洩露，但你可以參與預測。","The future keeps its secrets — but you can take a position."],"天机与主流预测平台对比":["天機與主流預測平台對比","TIANJI compared with mainstream prediction platforms"],"天机已开，缺你一票":["天機已開，缺你一票","The market is open. It needs your call."],"天机白皮书":["天機白皮書","TIANJI Whitepaper"],"天机的选题来自社区。写下你最想预测的华人议题，最好顺带想好「拿什么判定」——能判定的题，才是好题。本页为演示，提交后生成一条选题卡，可复制去 X 留言。":["天機的選題來自社區。寫下你最想預測的華人議題，最好順帶想好「拿什麼判定」——能判定的題，才是好題。本頁為演示，提交後生成一條選題卡，可複製去 X 留言。","TIANJI topics come from the community. Write down the Chinese-topic question you most want to forecast — and ideally how it should be resolved. A resolvable question is a good question. This page is a demo: submitting creates a topic card you can copy into the X comments."],"天机：判定四要素开盘前写死，争议走公开挑战期。":["天機：判定四要素開盤前寫死，爭議走公開挑戰期。","TIANJI: four resolution elements fixed before trading opens; disputes go through a public challenge period."],"天机：概率即观点，战绩上榜，判断力被看见、被定价。":["天機：機率即觀點，戰績上榜，判斷力被看見、被定價。","TIANJI: probability is the opinion, track records go on the leaderboard, and judgment gets seen — and priced."],"天机：选题主权在华人社区，时事选题当天开盘。":["天機：選題主權在華人社區，時事選題當天開盤。","TIANJI: topic sovereignty sits with the Chinese community; current-events markets open the same day."],"奖励多与成交量挂钩，刷量与假数据屡见不鲜":["獎勵多與成交量掛鈎，刷量與假數據屢見不鮮","Rewards mostly tied to volume; wash trading and fake data are common"],"奖励机制":["獎勵機制","Reward design"],"对比项":["對比項","Compared on"],"平台上线":["平台上線","Platform launch"],"征集社区想玩的盘口选题":["徵集社區想玩的盤口選題","Collect market topics the community wants to trade"],"怎么上榜":["怎麼上榜","How to make the board"],"我们正在 X 上预热：每天发布华人时事盘口，每个盘口写死判定标准、判定来源和截止时间。关注账号，留言你最想玩的盘口，和全球华人一起用概率说话。":["我們正在 X 上預熱：每天發布華人時事盤口，每個盤口寫死判定標準、判定來源和截止時間。關注帳號，留言你最想玩的盤口，和全球華人一起用機率說話。","We're warming up on X: daily Chinese current-events markets, each with resolution criteria, source and deadline fixed in writing. Follow the account, comment with the market you most want to trade, and let probability do the talking with Chinese people worldwide."],"我们通读了主流预测平台与预言机的机制文档，把借鉴什么、避开什么都想清楚了再动笔。白皮书撰写中，先公开大纲——点开每一章看它要回答什么问题。":["我們通讀了主流預測平台與預言機的機制文檔，把借鑑什麼、避開什麼都想清楚了再動筆。白皮書撰寫中，先公開大綱——點開每一章看它要回答什麼問題。","We read the mechanism docs of mainstream prediction platforms and oracles end to end, and decided what to borrow and what to avoid before writing a word. The whitepaper is in progress; the outline is public first — open each chapter to see the question it answers."],"或靠代币持有者投票，或靠创建者自判，易引发不公争议":["或靠代幣持有者投票，或靠創建者自判，易引發不公爭議","Token-holder votes or creator self-resolution — both prone to fairness disputes"],"提一个盘口选题":["提一個盤口選題","Suggest a market topic"],"撰写中 · 大纲先行公开":["撰寫中 · 大綱先行公開","In progress · outline published first"],"新人 10,000 演示积分起步":["新人 10,000 演示積分起步","Newcomers start with 10,000 demo points"],"新来的朋友最常问的几件事，一次说清。还有问题，去 X 账号留言或私信。":["新來的朋友最常問的幾件事，一次說清。還有問題，去 X 帳號留言或私信。","The questions newcomers ask most, answered in one place. Anything else — comment or DM us on X."],"本周神预言家":["本周神預言家","This week's top oracles"],"本页为品牌与产品视觉演示：盘口概率、参与人数、榜单均为示例数据，不构成任何投资建议。":["本頁為品牌與產品視覺演示：盤口機率、參與人數、榜單均為示例數據，不構成任何投資建議。","This page is a brand and product visual demo: market probabilities, participant counts and leaderboards are sample data and do not constitute investment advice."],"机制与数据都站得住之后，把完整方案写进白皮书，与社区一起建设。":["機制與數據都站得住之後，把完整方案寫進白皮書，與社區一起建設。","Once the mechanism and the data hold up, write the full plan into a whitepaper and build it with the community."],"核心用户参与选题与规则共创":["核心用戶參與選題與規則共創","Core users co-create topics and rules"],"正在进行":["正在進行","In progress"],"正式版发布后在此页提供全文。关注 X 账号获取发布时间。":["正式版發布後在此頁提供全文。關注 X 帳號獲取發布時間。","The full text will be posted here on release. Follow our X account for the date."],"正式规则随积分模拟盘上线公布，以届时公告为准。":["正式規則隨積分模擬盤上線公布，以屆時公告為準。","Official rules will be published when the points markets launch; that announcement governs."],"每个盘口的判定记录公开可查":["每個盤口的判定記錄公開可查","Every market's resolution record is public"],"每天发布时事盘口帖，写死判定标准与来源":["每天發布時事盤口帖，寫死判定標準與來源","Daily current-events market posts, with criteria and sources fixed in writing"],"流动性奖励按盘口质量发，防刷量；开盘押保证金治烂选题":["流動性獎勵按盤口品質發，防刷量；開盤押保證金治爛選題","Liquidity rewards paid on market quality, wash-trading resistant; creator bonds keep junk topics out"],"流动性奖励按质量发放的规则试运行":["流動性獎勵按品質發放的規則試運行","Trial run of quality-based liquidity rewards"],"演示功能，不会发送到服务器；复制后到 X 账号留言即可参与征集。":["演示功能，不會發送到伺服器；複製後到 X 帳號留言即可參與徵集。","Demo only — nothing is sent to a server. Copy it into the X comments to join the topic call."],"独立站与域名上线":["獨立站與域名上線","Standalone site and domain go live"],"猜对一次是运气，长期猜对是本事。榜单按预测收益与命中率排，让真正有判断力的人被看见——这也是天机和「吵架定输赢」最大的区别。":["猜對一次是運氣，長期猜對是本事。榜單按預測收益與命中率排，讓真正有判斷力的人被看見——這也是天機和「吵架定輸贏」最大的區別。","Calling it once is luck; calling it over time is skill. The board ranks forecast returns and hit rate, so people with real judgment get seen — the biggest difference between TIANJI and winning arguments by shouting."],"生成选题卡（演示）":["生成選題卡（演示）","Create topic card (demo)"],"用积分把完整流程跑通：开盘、交易、判定、挑战、结算、排行榜。":["用積分把完整流程跑通：開盤、交易、判定、挑戰、結算、排行榜。","Run the full loop on points: create, trade, resolve, challenge, settle, rank."],"白皮书与共建":["白皮書與共建","Whitepaper & co-building"],"白皮书正式发布：机制、治理、经济模型":["白皮書正式發布：機制、治理、經濟模型","Whitepaper published: mechanism, governance, economic model"],"盘口问题（一句话，能判是 / 否）":["盤口問題（一句話，能判是 / 否）","Market question (one sentence, Yes / No)"],"示意榜单":["示意榜單","Illustrative board"],"社区、信誉、机制都就绪之后，正式平台上线，华人选题盘口长期运营。":["社區、信譽、機制都就緒之後，正式平台上線，華人選題盤口長期運營。","With community, credibility and mechanism ready, the platform launches and Chinese-topic markets run for the long term."],"社区共建计划公布，核心贡献者确权":["社區共建計劃公布，核心貢獻者確權","Community co-building plan announced; core contributors recognized"],"社区已征集示例：中国航天 2027 年发射次数是否破百？":["社區已徵集示例：中國航天 2027 年發射次數是否破百？","From the community: Will China's space launches pass 100 in 2027?"],"社区已征集示例：国产短剧海外收入 2027 年是否翻倍？":["社區已徵集示例：國產短劇海外收入 2027 年是否翻倍？","From the community: Will Chinese short-drama overseas revenue double in 2027?"],"社区已征集示例：豆包月活 2027 年是否超过 DeepSeek？":["社區已徵集示例：豆包月活 2027 年是否超過 DeepSeek？","From the community: Will Doubao's monthly users pass DeepSeek's in 2027?"],"社区预热":["社區預熱","Community warm-up"],"神预言家体系与社区治理运行":["神預言家體系與社區治理運行","Top-oracle system and community governance in operation"],"神预言家排行榜":["神預言家排行榜","Top Oracles leaderboard"],"神预言家排行榜上线，战绩公开":["神預言家排行榜上線，戰績公開","Top Oracles leaderboard goes live with public track records"],"积分模拟盘":["積分模擬盤","Points markets"],"积分模拟盘开放，新人积分起步":["積分模擬盤開放，新人積分起步","Points markets open, with starter points for newcomers"],"英文界面与社区，中文用户参与门槛高":["英文介面與社區，中文用戶參與門檻高","English interface and community; a high barrier for Chinese users"],"观点在中文社区吵得再热，也沉淀不成一个可查的概率。判断力强的人没有战绩记录，声音大的人占尽便宜。":["觀點在中文社區吵得再熱，也沉澱不成一個可查的機率。判斷力強的人沒有戰績記錄，聲音大的人佔盡便宜。","However heated the argument in Chinese-language communities, it never settles into a checkable probability. Sharp forecasters keep no track record; the loudest voices win."],"规则模糊、来源不明、判定争议靠平台或大户说了算——这是预测市场投诉最集中的地方，信誉就是这样耗光的。":["規則模糊、來源不明、判定爭議靠平台或大戶說了算——這是預測市場投訴最集中的地方，信譽就是這樣耗光的。","Fuzzy rules, unnamed sources, disputes settled by the platform or by big holders — this is where prediction-market complaints concentrate, and where trust gets spent."],"规则详略不一，争议时解释权常在平台一方":["規則詳略不一，爭議時解釋權常在平台一方","Rule detail varies; when disputes hit, interpretation usually rests with the platform"],"语言与社区":["語言與社區","Language & community"],"路线图：四步走":["路線圖：四步走","Roadmap: four steps"],"选题":["選題","Topics"],"选题主权 · 判定透明 · 社区定价":["選題主權 · 判定透明 · 社區定價","Topic sovereignty · Transparent resolution · Community pricing"],"预测方法论与复盘内容建立专业度":["預測方法論與復盤內容建立專業度","Forecasting methodology and post-mortem content to build credibility"],"验证目标：有人留存、判定零重大争议":["驗證目標：有人留存、判定零重大爭議","Proof point: users stay; zero major resolution disputes"],"验证目标：流动性与长期运营":["驗證目標：流動性與長期運營","Proof point: liquidity and long-term operation"],"验证目标：社区共识与共建意愿":["驗證目標：社區共識與共建意願","Proof point: community consensus and willingness to build"],"验证目标：粉丝与互动跑出真实需求":["驗證目標：粉絲與互動跑出真實需求","Proof point: followers and engagement show real demand"],"，上榜靠的是可验证的战绩，不是嗓门。":["，上榜靠的是可驗證的戰績，不是嗓門。"," — the board runs on verifiable track records, not volume of voice."],"，在示例盘口里练判断，不涉及真实资金。":["，在示例盤口裡練判斷，不涉及真實資金。"," to practice judgment in the sample markets — no real money involved."],"，战绩在 X 账号同步展示，社区一起见证。":["，戰績在 X 帳號同步展示，社區一起見證。",", with records featured on our X account for the community to witness."],"，防止刷量；盘口结算后才计入成绩。":["，防止刷量；盤口結算後才計入成績。","; wash trading is filtered out, and only settled markets count."],"128万":["128萬","1.28M"],"142万":["142萬","1.42M"],"156万":["156萬","1.56M"],"171万":["171萬","1.71M"],"186万":["186萬","1.86M"],"2026 年已破百万，2027 年翻倍还是见顶？产能、良率、客户订单，每一条消息都牵动国产算力的定价。":["2026 年已破百萬，2027 年翻倍還是見頂？產能、良率、客戶訂單，每一條消息都牽動國產算力的定價。","Past one million in 2026 — double or top out in 2027? Capacity, yields and customer orders: every headline reprices China's domestic compute story."],"2026 年登陆中国的台风是否超过 8 个？":["2026 年登陸中國的颱風是否超過 8 個？","Will more than 8 typhoons make landfall in China in 2026?"],"2027 年 1 月 10 日前，中美是否官方宣布延长贸易休战？":["2027 年 1 月 10 日前，中美是否官方宣布延長貿易休戰？","Will China and the US officially announce an extension of the trade truce before Jan 10, 2027?"],"2027 年中国新能源车渗透率是否超过 60%？":["2027 年中國新能源車滲透率是否超過 60%？","Will new-energy vehicles exceed 60% of China's car sales in 2027?"],"2027 年内国务院或相关部委发布正式文件，明确设定或下调外卖、网约车平台抽成 / 佣金上限，判「是」。":["2027 年內國務院或相關部委發布正式文件，明確設定或下調外賣、網約車平台抽成 / 佣金上限，判「是」。","Resolves Yes if, during 2027, the State Council or a relevant ministry issues a formal document explicitly setting or lowering the commission cap for food-delivery or ride-hailing platforms."],"2027 年内是否出台政策明确下调外卖 / 网约车平台抽成上限？":["2027 年內是否出臺政策明確下調外賣 / 網約車平台抽成上限？","Will policy explicitly lower the commission cap for food-delivery / ride-hailing platforms in 2027?"],"2027 年华为昇腾 AI 芯片出货量是否超过 200 万颗？":["2027 年華為昇騰 AI 晶片出貨量是否超過 200 萬顆？","Will Huawei Ascend AI chip shipments exceed 2 million units in 2027?"],"2027 年央视春晚直播收视率是否再创新高？":["2027 年央視春晚直播收視率是否再創新高？","Will the 2027 CCTV Spring Festival Gala set a new live-ratings record?"],"2027-01-10 23:59（北京时间）前，中美双方政府以公告、联合声明或官方新闻发布会形式宣布延长贸易休战，判「是」；到期无官方宣布判「否」。":["2027-01-10 23:59（北京時間）前，中美雙方政府以公告、聯合聲明或官方新聞發布會形式宣布延長貿易休戰，判「是」；到期無官方宣布判「否」。","Resolves Yes if, before 2027-01-10 23:59 Beijing time, both governments announce an extension of the trade truce via official notice, joint statement or press conference. No official announcement by the deadline resolves No."],"203万":["203萬","2.03M"],"28万":["28萬","280K"],"44万":["44萬","440K"],"57万":["57萬","570K"],"63万":["63萬","630K"],"71万":["71萬","710K"],"87万":["87萬","870K"],"96万":["96萬","960K"],"98万":["98萬","980K"],"DeepSeek、通义千问、豆包、Kimi——谁先追上全球第一？代码、推理、中文理解各有胜负，榜单口径写死才吵得明白。":["DeepSeek、通義千問、豆包、Kimi——誰先追上全球第一？代碼、推理、中文理解各有勝負，榜單口徑寫死才吵得明白。","DeepSeek, Qwen, Doubao, Kimi — who catches the global leader first? Coding, reasoning and Chinese comprehension each tell a different story; only a fixed leaderboard definition settles the argument."],"LMArena / Artificial Analysis 公开榜单":["LMArena / Artificial Analysis 公開榜單","LMArena / Artificial Analysis public leaderboards"],"《黑神话：悟空》累计销量 2027 年内是否破 3,000 万份？":["《黑神話：悟空》累計銷量 2027 年內是否破 3,000 萬份？","Will Black Myth: Wukong pass 30 million copies sold during 2027?"],"上交所官方收盘数据":["上交所官方收盤數據","SSE official closing data"],"上证指数 2026 年内任一交易日收盘 ≥4,500 点判「是」。盘中触及不算。":["上證指數 2026 年內任一交易日收盤 ≥4,500 點判「是」。盤中觸及不算。","Resolves Yes if the SSE Composite closes at or above 4,500 on any trading day in 2026. Intraday touches do not count."],"上证指数 2026 年内是否站上 4,500 点？":["上證指數 2026 年內是否站上 4,500 點？","Will the SSE Composite close at or above 4,500 during 2026?"],"中国外汇交易中心中间价":["中國外匯交易中心中間價","CFETS central parity rate"],"中国气象局热带气旋资料中心":["中國氣象局熱帶氣旋資料中心","CMA Tropical Cyclone Data Center"],"中国航天 2027 年发射次数是否破 100 次？":["中國航天 2027 年發射次數是否破 100 次？","Will China's space launches pass 100 in 2027?"],"中国航天科技集团 / 官方发射记录":["中國航天科技集團 / 官方發射記錄","CASC / official launch records"],"中国视听大数据（CVB）":["中國視聽大數據（CVB）","China Audiovisual Big Data (CVB)"],"中汽协 / 乘联会年度数据":["中汽協 / 乘聯會年度數據","CAAM / CPCA annual data"],"中间价、在岸、离岸三条线盯哪条？出口商结汇和美联储路径，决定这一关破不破。":["中間價、在岸、離岸三條線盯哪條？出口商結匯和美聯儲路徑，決定這一關破不破。","Central parity, onshore, offshore — which line counts? Exporter FX settlement and the Fed's path decide whether this level breaks."],"主流行业研究报告（开盘时指定）":["主流行業研究報告（開盤時指定）","Mainstream industry research report (named at open)"],"亚轨道试验不计入；发射失败但已离开发射台的计入次数；一箭多星按一次发射计。":["亞軌道試驗不計入；發射失敗但已離開發射臺的計入次數；一箭多星按一次發射計。","Suborbital tests do not count. A failed launch that left the pad counts. One rocket carrying many satellites counts as one launch."],"人民币兑美元 2026 年内是否破 7.0？":["人民幣兌美元 2026 年內是否破 7.0？","Will USD/CNY break below 7.0 during 2026?"],"以 2026 年最后一个交易日茅台（600519）收盘价为准，≥2,000 元判「是」。停牌则顺延至复牌首日收盘。":["以 2026 年最後一個交易日茅台（600519）收盤價為準，≥2,000 元判「是」。停牌則順延至復牌首日收盤。","Based on Moutai's (600519) closing price on the last trading day of 2026; at or above ¥2,000 resolves Yes. If suspended, it extends to the first close after resumption."],"以 HDB 季度公布的最终值为准，预估值不算；指数基期调整时按官方换算后的可比值判定。":["以 HDB 季度公布的最終值為準，預估值不算；指數基期調整時按官方換算後的可比值判定。","Final quarterly HDB figures govern; flash estimates do not count. If the index base period changes, officially converted comparable values decide."],"以 LMArena 或 Artificial Analysis 任一主流公开榜单综合榜为准，国产大模型 2027 年内登顶第一并保持 ≥7 天判「是」。":["以 LMArena 或 Artificial Analysis 任一主流公開榜單綜合榜為準，國產大模型 2027 年內登頂第一併保持 ≥7 天判「是」。","Based on the overall ranking of either LMArena or Artificial Analysis. Resolves Yes if a Chinese large model reaches #1 during 2027 and holds it for at least 7 days."],"以中国外汇交易中心公布的美元兑人民币中间价为准，2026 年内任一交易日 <7.0000 判「是」。":["以中國外匯交易中心公布的美元兌人民幣中間價為準，2026 年內任一交易日 <7.0000 判「是」。","Based on the USD/CNY central parity published by CFETS. Resolves Yes if it prints below 7.0000 on any trading day in 2026."],"以中国气象局热带气旋资料中心「登陆热带气旋」页面 2026 年最佳路径数据集为准；含热带低压，多次登陆只计一次，总数 ≥9 判「是」。":["以中國氣象局熱帶氣旋資料中心「登陸熱帶氣旋」頁面 2026 年最佳路徑數據集為準；含熱帶低壓，多次登陸只計一次，總數 ≥9 判「是」。","Based on the 2026 best-track dataset on the CMA Tropical Cyclone Data Center's “landed tropical cyclones” page. Tropical depressions count; multiple landfalls count once. A total of 9 or more resolves Yes."],"以中国视听大数据（CVB）公布的 2027 年春晚直播平均收视率为准，高于此前最高纪录判「是」。":["以中國視聽大數據（CVB）公布的 2027 年春晚直播平均收視率為準，高於此前最高紀錄判「是」。","Based on the average live rating for the 2027 Gala published by CVB. Resolves Yes if it beats the previous record."],"以中汽协公布的 2027 年新能源汽车销量占汽车总销量比例为准，>60% 判「是」；中汽协未公布时以乘联会口径结算。":["以中汽協公布的 2027 年新能源汽車銷量佔汽車總銷量比例為準，>60% 判「是」；中汽協未公布時以乘聯會口徑結算。","Based on CAAM's published share of new-energy vehicles in total 2027 auto sales; above 60% resolves Yes. If CAAM does not publish it, the CPCA definition settles the market."],"以华为官方披露数据为准，无官方数据时以开盘时指定的权威机构报告口径结算；2027 年度昇腾系列 AI 芯片出货量 >200 万颗判「是」。":["以華為官方披露數據為準，無官方數據時以開盤時指定的權威機構報告口徑結算；2027 年度昇騰系列 AI 晶片出貨量 >200 萬顆判「是」。","Settled on Huawei's officially disclosed figures, or, absent those, the recognized institution's definition named when the market opened. Resolves Yes if 2027 Ascend-series AI chip shipments exceed 2 million units."],"以官方发射记录为准，2027 年中国境内（含海上平台）轨道发射次数 >100 次判「是」。":["以官方發射記錄為準，2027 年中國境內（含海上平台）軌道發射次數 >100 次判「是」。","Based on official launch records. Resolves Yes if orbital launches from Chinese territory (including sea platforms) exceed 100 in 2027."],"以开盘时指定的主流行业研究报告口径为准，2027 年国产短剧海外市场规模 >50 亿美元判「是」。":["以開盤時指定的主流行業研究報告口徑為準，2027 年國產短劇海外市場規模 >50 億美元判「是」。","Based on the mainstream industry research definition named when the market opened. Resolves Yes if the 2027 overseas market for Chinese short dramas exceeds US$5 billion."],"以新加坡建屋发展局（HDB）公布的组屋转售价格指数为准，2027 年任一季度指数高于 2026 年最高值判「是」。":["以新加坡建屋發展局（HDB）公布的組屋轉售價格指數為準，2027 年任一季度指數高於 2026 年最高值判「是」。","Based on the HDB resale price index published by Singapore's Housing & Development Board. Resolves Yes if any quarter in 2027 exceeds the 2026 peak."],"以游戏科学官方公布的累计销量为准，2027-12-31 前 ≥3,000 万份判「是」；无官方数据则以开盘时指定的销量追踪机构口径结算。":["以遊戲科學官方公布的累計銷量為準，2027-12-31 前 ≥3,000 萬份判「是」；無官方數據則以開盤時指定的銷量追蹤機構口徑結算。","Based on cumulative sales officially published by Game Science; 30 million or more before 2027-12-31 resolves Yes. Without official data, the sales-tracking definition named at open settles it."],"免费领取、捆绑赠送不计入销量；官方只公布区间值时，以区间下限是否达到 3,000 万判定。":["免費領取、捆綁贈送不計入銷量；官方只公布區間值時，以區間下限是否達到 3,000 萬判定。","Free claims and bundle giveaways do not count as sales. If only a range is published, the lower bound must reach 30 million."],"全部":["全部","All"],"出货口径含自用与对外销售；机构报告之间数据冲突时，以开盘时写明的第一顺位来源为准，不事后更换。":["出貨口徑含自用與對外銷售；機構報告之間數據衝突時，以開盤時寫明的第一順位來源為準，不事後更換。","Shipments include internal use and external sales. If institutional reports conflict, the first-priority source named at open governs — it is not swapped after the fact."],"华为官方披露或权威机构报告":["華為官方披露或權威機構報告","Huawei's official disclosure or a recognized institution's report"],"单一细分榜单（仅代码 / 仅中文）登顶不算；并列第一且保持 ≥7 天算「是」；榜单改版导致口径变化时以改版前口径冻结判定。":["單一細分榜單（僅代碼 / 僅中文）登頂不算；並列第一且保持 ≥7 天算「是」；榜單改版導致口徑變化時以改版前口徑凍結判定。","Topping a single sub-leaderboard (coding only, Chinese only) does not count. A tied #1 held for 7+ days counts as Yes. If a leaderboard changes methodology, the pre-change definition is frozen for resolution."],"单方放话、媒体援引匿名官员消息不算宣布；宣布延长但附带全新加征清单的，以公告原文是否使用「延长 / 延期」表述为准。":["單方放話、媒體援引匿名官員消息不算宣布；宣布延長但附帶全新加徵清單的，以公告原文是否使用「延長 / 延期」表述為準。","One-sided remarks and media reports citing anonymous officials do not count. If an extension is announced alongside a new tariff list, the announcement's own wording — whether it says “extend / extension” — decides."],"双方政府公告或官方声明":["雙方政府公告或官方聲明","Official announcements or statements from both governments"],"商业航天加速、星座组网提速，发射次数是最直观的进度条。破百意味着进入新量级。":["商業航天加速、星座組網提速，發射次數是最直觀的進度條。破百意味著進入新量級。","Commercial space is accelerating and constellation deployment is speeding up; launch count is the most visible progress bar. Passing 100 means a new league."],"国产 3A 的销量天花板在哪？主机平台、DLC 节奏、海外口碑，粉丝和投资人都在猜。":["國產 3A 的銷量天花板在哪？主機平台、DLC 節奏、海外口碑，粉絲和投資人都在猜。","Where is the sales ceiling for a Chinese AAA title? Console platforms, DLC timing, overseas word of mouth — fans and investors are all guessing."],"国产大模型 2027 年内是否登顶全球公开榜单第一？":["國產大模型 2027 年內是否登頂全球公開榜單第一？","Will a Chinese large model top a global public leaderboard in 2027?"],"国产短剧海外市场规模 2027 年是否超过 50 亿美元？":["國產短劇海外市場規模 2027 年是否超過 50 億美元？","Will the overseas market for Chinese short dramas exceed US$5 billion in 2027?"],"国务院及部委正式文件":["國務院及部委正式文件","Formal documents from the State Council or ministries"],"官方计数口径最容易吵架：热带低压算不算、多次登陆算几次——规则写死在下面，结算不扯皮。":["官方計數口徑最容易吵架：熱帶低壓算不算、多次登陸算幾次——規則寫死在下面，結算不扯皮。","Official counting rules start the most arguments: do tropical depressions count, how are multiple landfalls counted? The rules are fixed below, so settlement won't be a shouting match."],"市场规模含广告与付费收入，不含版权一次性买断；报告发布延迟时判定顺延至报告发布后 7 天，不提前判否。":["市場規模含廣告與付費收入，不含版權一次性買斷；報告發布延遲時判定順延至報告發布後 7 天，不提前判否。","Market size includes advertising and paid revenue, excluding one-off copyright buyouts. If the report is delayed, resolution extends to 7 days after publication rather than resolving No early."],"平台抽成太高、强制商家降价已被官方点名。政策是真砍一刀，还是雷声大雨点小？商家、骑手、投资者都在盯。":["平台抽成太高、強制商家降價已被官方點名。政策是真砍一刀，還是雷聲大雨點小？商家、騎手、投資者都在盯。","High platform commissions and forced merchant discounts have already been called out officially. Will policy actually cut, or is it thunder without rain? Merchants, riders and investors are all watching."],"指数编制规则调整导致点位不可比时，以调整后官方点位为准；最后交易日收盘即锁定结果。":["指數編制規則調整導致點位不可比時，以調整後官方點位為準；最後交易日收盤即鎖定結果。","If index methodology changes make levels incomparable, the adjusted official level governs. The result locks at the final trading day's close."],"政治":["政治","Politics"],"文化":["文化","Culture"],"新加坡建屋发展局（HDB）":["新加坡建屋發展局（HDB）","Housing & Development Board (HDB), Singapore"],"新加坡组屋转售价指数 2027 年是否再创新高？":["新加坡組屋轉售價指數 2027 年是否再創新高？","Will Singapore's HDB resale price index set a new record in 2027?"],"春晚是中国人最大的集体事件。竖屏、短视频分流之下，电视直播收视还能不能往上走？":["春晚是中國人最大的集體事件。豎屏、短影片分流之下，電視直播收視還能不能往上走？","The Gala is China's biggest collective event. With vertical video and short clips pulling audiences away, can live TV ratings still climb?"],"海外华人最切身的盘口：房价。降温措施一轮轮出，指数还在一轮轮涨。":["海外華人最切身的盤口：房價。降溫措施一輪輪出，指數還在一輪輪漲。","The market closest to home for overseas Chinese: housing prices. Cooling measures keep coming, and the index keeps rising."],"渗透率指销量口径而非保有量；含出口车辆与否以来源机构当年度公布口径为准，开盘时已注明不事后调整。":["滲透率指銷量口徑而非保有量；含出口車輛與否以來源機構當年度公布口徑為準，開盤時已註明不事後調整。","Penetration means sales share, not fleet share. Whether exports are included follows the source institution's definition for that year, noted at open and not adjusted later."],"温带气旋不计入；数据集在 2027-06-30 前更新的以最终版为准，此后修订不再影响结算。":["溫帶氣旋不計入；數據集在 2027-06-30 前更新的以最終版為準，此後修訂不再影響結算。","Extratropical cyclones do not count. Updates to the dataset before 2027-06-30 are final for settlement; later revisions do not change the outcome."],"游戏科学官方公布 / 销量追踪机构":["遊戲科學官方公布 / 銷量追蹤機構","Game Science official figures / sales-tracking firm"],"牛市喊了多少年，这次量能跟不跟得上？两融余额和资金流向是社区盯得最紧的两个指标。":["牛市喊了多少年，這次量能跟不跟得上？兩融餘額和資金流向是社區盯得最緊的兩個指標。","The bull market has been called for years — will volume follow this time? Margin balances and fund flows are the two indicators the community watches closest."],"生活":["生活","Life"],"白酒龙头还能不能重回两千？消费复苏、回购分红、机构仓位，每一条消息都在推这个概率。":["白酒龍頭還能不能重回兩千？消費復甦、回購分紅、機構倉位，每一條消息都在推這個機率。","Can the baijiu leader reclaim ¥2,000? Consumption recovery, buybacks and dividends, institutional positioning — every headline moves this probability."],"短剧出海是这两年最野的文化输出。付费意愿、平台分成、本地化制作，决定它是一阵风还是新产业。":["短劇出海是這兩年最野的文化輸出。付費意願、平台分成、本地化製作，決定它是一陣風還是新產業。","Short dramas going global are the wildest cultural export of the past two years. Willingness to pay, platform revenue shares and localized production decide whether it's a fad or an industry."],"离岸、在岸即期价破 7 不算，只认中间价；中间价恰等于 7.0000 不算破。":["離岸、在岸即期價破 7 不算，只認中間價；中間價恰等於 7.0000 不算破。","Offshore or onshore spot breaking 7 does not count — only central parity. Exactly 7.0000 is not a break."],"约谈、倡议、行业自律公约不算政策出台；地方试点文件不算全国性政策；文件须含明确的抽成上限数字或下调要求。":["約談、倡議、行業自律公約不算政策出臺；地方試點文件不算全國性政策；文件須含明確的抽成上限數字或下調要求。","Regulatory talks, initiatives and industry self-discipline pledges do not count as policy. Local pilot documents are not national policy. The document must contain an explicit cap figure or a lowering requirement."],"经济":["經濟","Economy"],"网络直播观看量不计入；CVB 口径调整时以调整后可比口径为准并公示换算方式。":["網路直播觀看量不計入；CVB 口徑調整時以調整後可比口徑為準並公示換算方式。","Online livestream viewership does not count. If CVB changes its methodology, the adjusted comparable figure governs and the conversion is published."],"街上绿牌越来越多，燃油车还有没有翻盘机会？价格战、充电网络、出口关税共同决定这个数字。":["街上綠牌越來越多，燃油車還有沒有翻盤機會？價格戰、充電網路、出口關稅共同決定這個數字。","Green plates keep multiplying — can fuel cars stage a comeback? Price wars, charging networks and export tariffs jointly decide this number."],"贵州茅台股价 2026 年底前是否站上 2,000 元？":["貴州茅台股價 2026 年底前是否站上 2,000 元？","Will Kweichow Moutai close at or above ¥2,000 by end-2026?"],"贸易休战到期在即，谈判桌上每一句表态都在推这个概率。延长意味着关税暂缓、供应链喘口气；不延长则新一轮加征箭在弦上。":["貿易休戰到期在即，談判桌上每一句表態都在推這個機率。延長意味著關稅暫緩、供應鏈喘口氣；不延長則新一輪加徵箭在弦上。","The truce is near expiry, and every line from the negotiating table moves this probability. An extension means tariffs stay paused and supply chains breathe; no extension means a new round of hikes is loaded and ready."],"除权除息按不复权收盘价判定；盘中冲高回落不算，只认收盘。":["除權除息按不復權收盤價判定；盤中衝高回落不算，只認收盤。","Judged on the unadjusted closing price through ex-dividend adjustments. Intraday spikes that fade do not count — only the close."]," 个示例盘口 · 概率为演示数据":[" 個示例盤口 · 機率為演示數據"," sample markets · demo probabilities"]," 人参与":[" 人參與"," traders"]," 人参与 · 成交 ":[" 人參與 · 成交 "," traders · volume "]," 份":[" 份"," shares"]," 分":[" 分"," pts"]," 分 = 市场认为有 ":[" 分 = 市場認為有 "," pts means the market sees a "]," 分/份":[" 分/份"," pts/share"]," 分。":[" 分。"," pts if you're right."]," 分）":[" 分）"," pts if right)"]," 分，猜中得 ":[" 分，猜中得 "," pts, pays "]," 判定来源：":[" 判定來源："," Resolution source: "]," 近期":[" 近期"," recently"],"% 可能发生。":["% 可能發生。","% chance it happens."],"% 是":["% 是","% Yes"],"2 天前":["2 天前","2 days ago"],"2 小时前":["2 小時前","2 hours ago"],"3 小时前":["3 小時前","3 hours ago"],"5 小时前":["5 小時前","5 hours ago"],"AI 与科技盘 · 新晋黑马":["AI 與科技盤 · 新晉黑馬","AI & tech markets · rising dark horse"],"AI 盘常客 · 榜单跟踪":["AI 盤常客 · 榜單追蹤","AI-market regular · leaderboard tracker"],"K姐":["K姐","K姐"],"Mira 小满":["Mira 小滿","Mira 小满"],"X 账号：":["X 帳號：","X account: "],"Yes 概率":["Yes 機率","Yes probability"],"三点：选题是华人议题而非美国议题；判定规则开盘前写死、争议公开挑战，而非平台或大户说了算；全中文社区，判断力有榜单和战绩记录。流动性奖励也按盘口质量发，不按成交量发，防刷量。":["三點：選題是華人議題而非美國議題；判定規則開盤前寫死、爭議公開挑戰，而非平台或大戶說了算；全中文社區，判斷力有榜單和戰績記錄。流動性獎勵也按盤口品質發，不按成交量發，防刷量。","Three things: topics are Chinese rather than American; resolution rules are fixed before trading opens with public challenges, rather than decided by the platform or big holders; and it's a fully Chinese-language community where judgment earns leaderboard places and track records. Liquidity rewards are also paid on market quality, not volume, to resist wash trading."],"下注面板":["下注面板","Trade panel"],"不会。每个盘口开盘前写死判定四要素和边缘情况兜底；判定走乐观模式——提案人押保证金提交结果并公示挑战期，任何人可押保证金挑战，争议按开盘规则公开复核。复核记录留档可查，这是天机信誉的根基。":["不會。每個盤口開盤前寫死判定四要素和邊緣情況兜底；判定走樂觀模式——提案人押保證金提交結果並公示挑戰期，任何人可押保證金挑戰，爭議按開盤規則公開覆核。覆核記錄留檔可查，這是天機信譽的根基。","No. Every market fixes its four resolution elements and edge-case clauses before trading opens. Resolution is optimistic: a proposer stakes a bond and publishes the outcome for a challenge period; anyone can stake a bond to challenge, and disputes are reviewed in public against the rules written at open. Review records stay archived and checkable — that is the foundation of TIANJI's credibility."],"买入份额":["買入份額","Shares you get"],"五大选题类目、时事选题的开盘标准、选题征集与审核流程：什么样的题能开、什么样的题坚决不开。":["五大選題類目、時事選題的開盤標準、選題徵集與審核流程：什麼樣的題能開、什麼樣的題堅決不開。","Five topic categories, opening standards for current-events markets, and the topic collection and review process: which questions can open, and which never will."],"什么时候正式上线？":["什麼時候正式上線？","When does it officially launch?"],"先写下盘口问题：一句话，能判是 / 否。":["先寫下盤口問題：一句話，能判是 / 否。","Write the market question first: one sentence, answerable Yes or No."],"先观望。等判定来源那边有新数据再说，现在的价格不便宜。":["先觀望。等判定來源那邊有新數據再說，現在的價格不便宜。","Watching for now. I'll wait for fresh data from the resolution source; the current price isn't cheap."],"全能型选手 · 冷门盘专家":["全能型選手 · 冷門盤專家","All-rounder · obscure-market expert"],"公示挑战期 + 公开复核":["公示挑戰期 + 公開覆核","Public challenge period + open review"],"刚刚":["剛剛","Just now"],"判定争议怎么办？会不会有庄家说了算？":["判定爭議怎麼辦？會不會有莊家說了算？","What happens in a resolution dispute? Does the house decide?"],"判定四要素、乐观判定与挑战期、保证金与争议复核、判定信誉记录。取主流平台之精华，避创建者自判与大户投票之糟粕。":["判定四要素、樂觀判定與挑戰期、保證金與爭議覆核、判定信譽記錄。取主流平台之精華，避創建者自判與大戶投票之糟粕。","The four resolution elements, optimistic resolution and the challenge period, bonds and dispute review, and the credibility record. Keeping what mainstream platforms do well, avoiding creator self-resolution and whale voting."],"判定来源写得这么清楚，这个盘口我敢下。先小仓位 Yes，消息面再确认就加。":["判定來源寫得這麼清楚，這個盤口我敢下。先小倉位 Yes，消息面再確認就加。","With the resolution source spelled out this clearly, I'll take this market. Small Yes first; I'll add if the news confirms."],"判定来源：":["判定來源：","Resolution source: "],"判定规则全文（开盘前写死）":["判定規則全文（開盤前寫死）","Full resolution rules (fixed before trading opens)"],"半盏茶":["半盞茶","半盏茶"],"华人议题没有定价权、判定不透明、中文社区观点无法沉淀为概率——三大痛点与市场机会，全球华人社区的规模与需求证据。":["華人議題沒有定價權、判定不透明、中文社區觀點無法沉澱為機率——三大痛點與市場機會，全球華人社區的規模與需求證據。","No pricing power on Chinese topics, opaque resolution, and Chinese-community opinion that never settles into probability — the three pain points, the market opportunity, and evidence of the global Chinese community's scale and demand."],"南洋客":["南洋客","南洋客"],"去中心化运行架构、判定预言机方案、规则与结算记录的公开可审计设计。":["去中心化運行架構、判定預言機方案、規則與結算記錄的公開可審計設計。","Decentralized operating architecture, the resolution oracle design, and publicly auditable rules and settlement records."],"发表":["發表","Post"],"发表演示评论":["發表演示評論","Post a demo comment"],"命中率 51%":["命中率 51%","51% hit rate"],"命中率 52%":["命中率 52%","52% hit rate"],"命中率 53%":["命中率 53%","53% hit rate"],"命中率 55%":["命中率 55%","55% hit rate"],"命中率 57%":["命中率 57%","57% hit rate"],"命中率 59%":["命中率 59%","59% hit rate"],"命中率 62%":["命中率 62%","62% hit rate"],"命中率 64%":["命中率 64%","64% hit rate"],"命中率 66%":["命中率 66%","66% hit rate"],"命中率 71%":["命中率 71%","71% hit rate"],"和主流预测平台有什么不同？":["和主流預測平台有什麼不同？","How is this different from mainstream prediction platforms?"],"四阶段路线图、每阶段的验证目标，以及我们对主要风险的认识与应对。":["四階段路線圖、每階段的驗證目標，以及我們對主要風險的認識與應對。","The four-phase roadmap, each phase's proof point, and how we see and address the main risks."],"夜航船":["夜航船","夜航船"],"天机到底是什么？":["天機到底是什麼？","What exactly is TIANJI?"],"天机是面向全球华人的预测社区，正在向去中心化预测市场演进。华人关心的议题——中美关系、国产 AI、平台监管、汇率房价、文化生活——被开成 Yes / No 盘口，每个盘口写死判定标准、判定来源和截止时间，社区用概率表达判断，结算只认开盘时写死的规则。":["天機是面向全球華人的預測社區，正在向去中心化預測市場演進。華人關心的議題——中美關係、國產 AI、平台監管、匯率房價、文化生活——被開成 Yes / No 盤口，每個盤口寫死判定標準、判定來源和截止時間，社區用機率表達判斷，結算只認開盤時寫死的規則。","TIANJI is a prediction community for Chinese people worldwide, evolving toward a decentralized prediction market. Topics Chinese communities care about — US–China relations, Chinese AI, platform regulation, exchange rates, housing, culture and daily life — become Yes / No markets. Every market fixes its resolution criteria, source and deadline up front; the community expresses judgment as probability, and settlement answers only to the rules written at open."],"天气与时事盘 · 连对 6 盘":["天氣與時事盤 · 連對 6 盤","Weather & current-events markets · 6 straight calls"],"已复制 ":["已複製 ","Copied "],"当前处于社区预热阶段：关注 X 账号 @LeeRichard53749，每天看时事盘口帖，在评论区给出你的概率和理由，也可以留言提议想玩的选题。本页的盘口和积分是产品演示，可以先点一点熟悉玩法。":["當前處於社區預熱階段：關注 X 帳號 @LeeRichard53749，每天看時事盤口帖，在評論區給出你的機率和理由，也可以留言提議想玩的選題。本頁的盤口和積分是產品演示，可以先點一點熟悉玩法。","We're in the community warm-up phase: follow @LeeRichard53749 on X, read the daily current-events market posts, give your probability and reasoning in the comments, and suggest topics you want to trade. The markets and points on this page are a product demo — click around to learn the ropes."],"当前显示 ":["當前顯示 ","Showing "],"待定":["待定","TBD"],"成交 ":["成交 ","Volume "],"我":["我","Me"],"我想参与建设 / 合作，怎么联系？":["我想參與建設 / 合作，怎麼聯繫？","I want to help build / partner. How do I reach you?"],"我的选题：":["我的選題：","My topic: "],"截止 ":["截止 ","Closes "],"投入演示积分":["投入演示積分","Demo points to stake"],"持仓 ":["持倉 ","Holding "],"按四步路线图推进：社区预热（进行中）→ 积分模拟盘 → 白皮书与社区共建 → 平台上线。每一步有明确的验证目标，不跳步、不喊口号。具体时间以 X 账号公告为准。":["按四步路線圖推進：社區預熱（進行中）→ 積分模擬盤 → 白皮書與社區共建 → 平台上線。每一步有明確的驗證目標，不跳步、不喊口號。具體時間以 X 帳號公告為準。","We follow the four-step roadmap: community warm-up (in progress) → points markets → whitepaper and community co-building → platform launch. Each step has a clear proof point; no skipping steps, no slogans. Specific dates will be announced on our X account."],"政治盘 · 夜盘选手":["政治盤 · 夜盤選手","Politics markets · night-session trader"],"文化与生活盘行家":["文化與生活盤行家","Culture & life market hand"],"文化盘常客 · 游戏销量盘":["文化盤常客 · 遊戲銷量盤","Culture regular · game-sales markets"],"星野漫游":["星野漫遊","星野漫游"],"昨天":["昨天","Yesterday"],"最近演示持仓：":["最近演示持倉：","Latest demo position: "],"概率被情绪推高了。真到截止日，官方口径往往比市场预期保守，我站 No。":["機率被情緒推高了。真到截止日，官方口逕往往比市場預期保守，我站 No。","Sentiment has pushed this probability up. When the deadline comes, official definitions usually land more conservatively than the market expects. I'm on No."],"概率走势演示图":["機率走勢演示圖","Demo probability chart"],"流动性奖励按质量发放的设计、做市免费吃单付费、开盘保证金、反刷量与反作弊规则。":["流動性獎勵按品質發放的設計、做市免費吃單付費、開盤保證金、反刷量與反作弊規則。","Quality-based liquidity reward design, free making and paid taking, creator bonds, and anti-wash-trading and anti-cheating rules."],"海外华人视角补充一条：这边看到的信息和国内不完全同步，这个盘口正好对冲信息差。":["海外華人視角補充一條：這邊看到的資訊和國內不完全同步，這個盤口正好對衝資訊差。","One note from overseas: what we see here isn't fully in sync with what's seen back home. This market is a good hedge against that information gap."],"演示下单成功，猜中可得 ":["演示下單成功，猜中可得 ","Demo order placed — pays "],"演示买入 ":["演示買入 ","Demo buy "],"演示盘":["演示盤","Demo"],"演示盘口 · 示例数据":["演示盤口 · 示例數據","Demo market · sample data"],"演示积分":["演示積分","Demo points"],"演示积分 · 可用 ":["演示積分 · 可用 ","Demo points · available "],"演示积分不足":["演示積分不足","Not enough demo points"],"演示积分已用完":["演示積分已用完","Out of demo points"],"演示评论已发布，持仓方向已标注。":["演示評論已發布，持倉方向已標註。","Demo comment posted, with your position side shown."],"猜中净赚 / 猜错全失":["猜中淨賺 / 猜錯全失","Net if right / lost if wrong"],"猜中可得（每份兑 100 分）":["猜中可得（每份兌 100 分）","Payout if right (100 pts per share)"],"现在怎么参与？":["現在怎麼參與？","How do I take part now?"],"生活盘 · 海外华人视角":["生活盤 · 海外華人視角","Life markets · overseas Chinese perspective"],"示例":["示例","Sample"],"社区讨论热度上来了，概率还会动。我的理由写在评论里，结算后回来复盘。":["社區討論熱度上來了，機率還會動。我的理由寫在評論裡，結算後回來復盤。","Community discussion is heating up, so this probability will move. My reasoning is in the comments — I'll be back after settlement for the post-mortem."],"社区评论":["社區評論","Community comments"],"神预言家体系、天机阁、社区共创与治理流程，核心贡献者的确权方式。":["神預言家體系、天機閣、社區共創與治理流程，核心貢獻者的確權方式。","The top-oracle system, the Tianji Pavilion, community co-creation and governance processes, and how core contributors are recognized."],"积分体系向正式平台的演进路径与经济模型设计原则。细节以正式版白皮书为准，本页不作任何承诺。":["積分體系向正式平台的演進路徑與經濟模型設計原則。細節以正式版白皮書為準，本頁不作任何承諾。","How the points system evolves toward the full platform, and the design principles of the economic model. Details are governed by the published whitepaper; this page makes no promises."],"积分是什么？能换钱吗？":["積分是什麼？能換錢嗎？","What are points? Can they be cashed out?"],"积分是模拟盘阶段的练习工具：新人 10,000 分起步，用来练判断、上排行榜、验证判定流程。演示积分没有现金价值，本页也不涉及任何真实资金。正式平台的经济模型将在白皮书中完整说明。":["積分是模擬盤階段的練習工具：新人 10,000 分起步，用來練判斷、上排行榜、驗證判定流程。演示積分沒有現金價值，本頁也不涉及任何真實資金。正式平台的經濟模型將在白皮書中完整說明。","Points are a practice tool for the simulated-market phase: newcomers start with 10,000 to train judgment, climb the leaderboard and validate the resolution flow. Demo points have no cash value, and this page involves no real money. The full platform's economic model will be spelled out in the whitepaper."],"积分模拟盘阶段起，社区成员可申请开盘：需押开盘保证金、写全判定四要素、披露自己在该盘口的持仓方向。问题无法判定或来源不可查的盘口会被退回，正常结算后保证金退回。":["積分模擬盤階段起，社區成員可申請開盤：需押開盤保證金、寫全判定四要素、披露自己在該盤口的持倉方向。問題無法判定或來源不可查的盤口會被退回，正常結算後保證金退回。","From the points-market phase onward, community members can apply to create markets: stake a creator bond, complete all four resolution elements, and disclose which side you hold. Questions that can't be resolved or sources that can't be checked are sent back; bonds are returned after clean settlement."],"第 1 章 · 为什么需要天机":["第 1 章 · 為什麼需要天機","Chapter 1 · Why TIANJI needs to exist"],"第 2 章 · 产品与选题体系":["第 2 章 · 產品與選題體系","Chapter 2 · Product & topic system"],"第 3 章 · 判定机制":["第 3 章 · 判定機制","Chapter 3 · Resolution mechanism"],"第 4 章 · 流动性与激励":["第 4 章 · 流動性與激勵","Chapter 4 · Liquidity & incentives"],"第 5 章 · 社区与治理":["第 5 章 · 社區與治理","Chapter 5 · Community & governance"],"第 6 章 · 经济模型":["第 6 章 · 經濟模型","Chapter 6 · Economic model"],"第 7 章 · 技术架构":["第 7 章 · 技術架構","Chapter 7 · Technical architecture"],"第 8 章 · 路线图与风险":["第 8 章 · 路線圖與風險","Chapter 8 · Roadmap & risks"],"纯视觉演示，不涉及真实资金。价格即概率：Yes ":["純視覺演示，不涉及真實資金。價格即機率：Yes ","Visual demo only — no real money involved. Price is probability: Yes at "],"经济盘 · 指数与汇率":["經濟盤 · 指數與匯率","Economy markets · indices & FX"],"经济盘专场 · 汇率猎手":["經濟盤專場 · 匯率獵手","Economy specialist · FX hunter"],"老陈看盘":["老陳看盤","老陈看盘"],"说说你的判断和理由（演示，保存在本页）":["說說你的判斷和理由（演示，保存在本頁）","Share your call and your reasoning (demo, stays on this page)"],"谁可以开盘口？":["誰可以開盤口？","Who can create a market?"],"边缘情况兜底":["邊緣情況兜底","Edge cases"],"边缘情况提前写好这点太重要了，以前在别的平台吃过规则模糊的亏。":["邊緣情況提前寫好這點太重要了，以前在別的平台吃過規則模糊的虧。","Edge cases written in advance matters so much — I've been burned by fuzzy rules on other platforms."],"选题卡已生成并复制，去 X 留言参与征集。":["選題卡已生成並複製，去 X 留言參與徵集。","Topic card created and copied — paste it in the X comments to join the topic call."],"选题卡已生成（演示）。":["選題卡已生成（演示）。","Topic card created (demo)."],"通过 X 账号 @LeeRichard53749 私信联系。普通咨询会直接回复，合作与共建意向会认真评估。提醒一句：天机不会私下承诺任何收益，谨防冒充账号。":["通過 X 帳號 @LeeRichard53749 私信聯繫。普通諮詢會直接回復，合作與共建意向會認真評估。提醒一句：天機不會私下承諾任何收益，謹防冒充帳號。","DM us on X at @LeeRichard53749. General questions get direct replies; partnership and co-building proposals are evaluated seriously. One warning: TIANJI never privately promises any returns — watch out for impersonator accounts."],"阿泽":["阿澤","阿泽"],"隐含概率":["隱含機率","Implied probability"],"雾里看花":["霧裡看花","雾里看花"],"青衫客":["青衫客","青衫客"],"（待补充——能判定的题才是好题）":["（待補充——能判定的題才是好題）","(to be added — a resolvable question is a good question)"],"（成本 ":["（成本 "," (cost "],"，去 X 搜索关注天机。":["，去 X 搜索關注天機。"," — search it on X to follow TIANJI."],"天机 TIANJI":["天機 TIANJI","天机 TIANJI"],"天机":["天機","天机"],"题":["題","题"],"准":["準","准"],"源":["源","源"],"限":["限","限"]};
+function t(s){if(LANG==="zh")return s;var e=I18N[s];return e?e[LANG==="tw"?0:1]:s}
+
+
+/* 示例 / 演示数据，非真实行情 */
+var MARKETS=[
+{id:"truce",cat:"政治",q:"2027 年 1 月 10 日前，中美是否官方宣布延长贸易休战？",yes:62,chg:6.4,vol:"186万",traders:2612,dl:"2027-01-10",
+src:"双方政府公告或官方声明",trend:[44,47,45,50,52,49,54,56,53,58,60,62],
+desc:"贸易休战到期在即，谈判桌上每一句表态都在推这个概率。延长意味着关税暂缓、供应链喘口气；不延长则新一轮加征箭在弦上。",
+rules:"2027-01-10 23:59（北京时间）前，中美双方政府以公告、联合声明或官方新闻发布会形式宣布延长贸易休战，判「是」；到期无官方宣布判「否」。",
+edge:"单方放话、媒体援引匿名官员消息不算宣布；宣布延长但附带全新加征清单的，以公告原文是否使用「延长 / 延期」表述为准。"},
+{id:"ascend",cat:"AI",q:"2027 年华为昇腾 AI 芯片出货量是否超过 200 万颗？",yes:47,chg:3.8,vol:"142万",traders:1935,dl:"2028-03-31",
+src:"华为官方披露或权威机构报告",trend:[35,37,36,39,41,40,43,42,45,44,46,47],
+desc:"2026 年已破百万，2027 年翻倍还是见顶？产能、良率、客户订单，每一条消息都牵动国产算力的定价。",
+rules:"以华为官方披露数据为准，无官方数据时以开盘时指定的权威机构报告口径结算；2027 年度昇腾系列 AI 芯片出货量 >200 万颗判「是」。",
+edge:"出货口径含自用与对外销售；机构报告之间数据冲突时，以开盘时写明的第一顺位来源为准，不事后更换。"},
+{id:"llm",cat:"AI",q:"国产大模型 2027 年内是否登顶全球公开榜单第一？",yes:31,chg:5.2,vol:"156万",traders:1986,dl:"2027-12-31",
+src:"LMArena / Artificial Analysis 公开榜单",trend:[16,18,17,20,22,21,24,26,25,28,30,31],
+desc:"DeepSeek、通义千问、豆包、Kimi——谁先追上全球第一？代码、推理、中文理解各有胜负，榜单口径写死才吵得明白。",
+rules:"以 LMArena 或 Artificial Analysis 任一主流公开榜单综合榜为准，国产大模型 2027 年内登顶第一并保持 ≥7 天判「是」。",
+edge:"单一细分榜单（仅代码 / 仅中文）登顶不算；并列第一且保持 ≥7 天算「是」；榜单改版导致口径变化时以改版前口径冻结判定。"},
+{id:"platform",cat:"政治",q:"2027 年内是否出台政策明确下调外卖 / 网约车平台抽成上限？",yes:55,chg:2.1,vol:"98万",traders:1477,dl:"2027-12-31",
+src:"国务院及部委正式文件",trend:[40,42,44,43,46,48,47,50,52,51,54,55],
+desc:"平台抽成太高、强制商家降价已被官方点名。政策是真砍一刀，还是雷声大雨点小？商家、骑手、投资者都在盯。",
+rules:"2027 年内国务院或相关部委发布正式文件，明确设定或下调外卖、网约车平台抽成 / 佣金上限，判「是」。",
+edge:"约谈、倡议、行业自律公约不算政策出台；地方试点文件不算全国性政策；文件须含明确的抽成上限数字或下调要求。"},
+{id:"ev",cat:"生活",q:"2027 年中国新能源车渗透率是否超过 60%？",yes:58,chg:1.6,vol:"87万",traders:1104,dl:"2028-01-31",
+src:"中汽协 / 乘联会年度数据",trend:[46,48,47,50,52,51,53,55,54,56,57,58],
+desc:"街上绿牌越来越多，燃油车还有没有翻盘机会？价格战、充电网络、出口关税共同决定这个数字。",
+rules:"以中汽协公布的 2027 年新能源汽车销量占汽车总销量比例为准，>60% 判「是」；中汽协未公布时以乘联会口径结算。",
+edge:"渗透率指销量口径而非保有量；含出口车辆与否以来源机构当年度公布口径为准，开盘时已注明不事后调整。"},
+{id:"drama",cat:"文化",q:"国产短剧海外市场规模 2027 年是否超过 50 亿美元？",yes:44,chg:4.7,vol:"63万",traders:842,dl:"2028-03-31",
+src:"主流行业研究报告（开盘时指定）",trend:[28,30,32,31,34,36,35,38,40,41,43,44],
+desc:"短剧出海是这两年最野的文化输出。付费意愿、平台分成、本地化制作，决定它是一阵风还是新产业。",
+rules:"以开盘时指定的主流行业研究报告口径为准，2027 年国产短剧海外市场规模 >50 亿美元判「是」。",
+edge:"市场规模含广告与付费收入，不含版权一次性买断；报告发布延迟时判定顺延至报告发布后 7 天，不提前判否。"},
+{id:"chunwan",cat:"文化",q:"2027 年央视春晚直播收视率是否再创新高？",yes:29,chg:-0.9,vol:"44万",traders:693,dl:"2027-02-28",
+src:"中国视听大数据（CVB）",trend:[38,36,37,34,35,32,33,31,32,30,29,29],
+desc:"春晚是中国人最大的集体事件。竖屏、短视频分流之下，电视直播收视还能不能往上走？",
+rules:"以中国视听大数据（CVB）公布的 2027 年春晚直播平均收视率为准，高于此前最高纪录判「是」。",
+edge:"网络直播观看量不计入；CVB 口径调整时以调整后可比口径为准并公示换算方式。"},
+{id:"typhoon",cat:"生活",q:"2026 年登陆中国的台风是否超过 8 个？",yes:14,chg:-1.8,vol:"57万",traders:862,dl:"2027-06-30",
+src:"中国气象局热带气旋资料中心",trend:[32,30,27,28,24,22,20,21,18,16,15,14],
+desc:"官方计数口径最容易吵架：热带低压算不算、多次登陆算几次——规则写死在下面，结算不扯皮。",
+rules:"以中国气象局热带气旋资料中心「登陆热带气旋」页面 2026 年最佳路径数据集为准；含热带低压，多次登陆只计一次，总数 ≥9 判「是」。",
+edge:"温带气旋不计入；数据集在 2027-06-30 前更新的以最终版为准，此后修订不再影响结算。"},
+{id:"rmb",cat:"经济",q:"人民币兑美元 2026 年内是否破 7.0？",yes:41,chg:2.6,vol:"96万",traders:1207,dl:"2026-12-31",
+src:"中国外汇交易中心中间价",trend:[28,30,29,33,32,35,34,37,36,39,40,41],
+desc:"中间价、在岸、离岸三条线盯哪条？出口商结汇和美联储路径，决定这一关破不破。",
+rules:"以中国外汇交易中心公布的美元兑人民币中间价为准，2026 年内任一交易日 <7.0000 判「是」。",
+edge:"离岸、在岸即期价破 7 不算，只认中间价；中间价恰等于 7.0000 不算破。"},
+{id:"sse",cat:"经济",q:"上证指数 2026 年内是否站上 4,500 点？",yes:38,chg:1.4,vol:"171万",traders:2290,dl:"2026-12-31",
+src:"上交所官方收盘数据",trend:[30,32,31,34,33,36,35,34,37,36,38,38],
+desc:"牛市喊了多少年，这次量能跟不跟得上？两融余额和资金流向是社区盯得最紧的两个指标。",
+rules:"上证指数 2026 年内任一交易日收盘 ≥4,500 点判「是」。盘中触及不算。",
+edge:"指数编制规则调整导致点位不可比时，以调整后官方点位为准；最后交易日收盘即锁定结果。"},
+{id:"moutai",cat:"经济",q:"贵州茅台股价 2026 年底前是否站上 2,000 元？",yes:34,chg:-3.2,vol:"128万",traders:1843,dl:"2026-12-31",
+src:"上交所官方收盘数据",trend:[46,44,45,41,42,39,40,37,38,35,36,34],
+desc:"白酒龙头还能不能重回两千？消费复苏、回购分红、机构仓位，每一条消息都在推这个概率。",
+rules:"以 2026 年最后一个交易日茅台（600519）收盘价为准，≥2,000 元判「是」。停牌则顺延至复牌首日收盘。",
+edge:"除权除息按不复权收盘价判定；盘中冲高回落不算，只认收盘。"},
+{id:"wukong",cat:"文化",q:"《黑神话：悟空》累计销量 2027 年内是否破 3,000 万份？",yes:52,chg:4.1,vol:"203万",traders:3418,dl:"2027-12-31",
+src:"游戏科学官方公布 / 销量追踪机构",trend:[38,40,39,42,44,43,46,45,48,50,51,52],
+desc:"国产 3A 的销量天花板在哪？主机平台、DLC 节奏、海外口碑，粉丝和投资人都在猜。",
+rules:"以游戏科学官方公布的累计销量为准，2027-12-31 前 ≥3,000 万份判「是」；无官方数据则以开盘时指定的销量追踪机构口径结算。",
+edge:"免费领取、捆绑赠送不计入销量；官方只公布区间值时，以区间下限是否达到 3,000 万判定。"},
+{id:"space",cat:"政治",q:"中国航天 2027 年发射次数是否破 100 次？",yes:49,chg:2.9,vol:"71万",traders:915,dl:"2028-01-15",
+src:"中国航天科技集团 / 官方发射记录",trend:[36,38,37,40,42,41,44,43,46,47,48,49],
+desc:"商业航天加速、星座组网提速，发射次数是最直观的进度条。破百意味着进入新量级。",
+rules:"以官方发射记录为准，2027 年中国境内（含海上平台）轨道发射次数 >100 次判「是」。",
+edge:"亚轨道试验不计入；发射失败但已离开发射台的计入次数；一箭多星按一次发射计。"},
+{id:"hdb",cat:"生活",q:"新加坡组屋转售价指数 2027 年是否再创新高？",yes:63,chg:0.7,vol:"28万",traders:404,dl:"2027-12-31",
+src:"新加坡建屋发展局（HDB）",trend:[55,57,56,58,60,59,61,60,62,61,63,63],
+desc:"海外华人最切身的盘口：房价。降温措施一轮轮出，指数还在一轮轮涨。",
+rules:"以新加坡建屋发展局（HDB）公布的组屋转售价格指数为准，2027 年任一季度指数高于 2026 年最高值判「是」。",
+edge:"以 HDB 季度公布的最终值为准，预估值不算；指数基期调整时按官方换算后的可比值判定。"}
+];
+var CATS=["全部","政治","经济","AI","生活","文化"];
+var state={cat:"全部",cur:MARKETS[0],side:"y",amt:500,balance:10000,lastPos:null,myComments:{}};
+
+var COMMENT_POOL=[
+{who:"星野漫游",side:"y",when:"2 小时前",text:"判定来源写得这么清楚，这个盘口我敢下。先小仓位 Yes，消息面再确认就加。"},
+{who:"老陈看盘",side:"n",when:"3 小时前",text:"概率被情绪推高了。真到截止日，官方口径往往比市场预期保守，我站 No。"},
+{who:"Mira 小满",side:"y",when:"5 小时前",text:"边缘情况提前写好这点太重要了，以前在别的平台吃过规则模糊的亏。"},
+{who:"雾里看花",side:"n",when:"昨天",text:"先观望。等判定来源那边有新数据再说，现在的价格不便宜。"},
+{who:"阿泽",side:"y",when:"昨天",text:"社区讨论热度上来了，概率还会动。我的理由写在评论里，结算后回来复盘。"},
+{who:"南洋客",side:"y",when:"2 天前",text:"海外华人视角补充一条：这边看到的信息和国内不完全同步，这个盘口正好对冲信息差。"}
+];
+function commentsFor(m){
+var seed=0;for(var i=0;i<m.id.length;i++)seed+=m.id.charCodeAt(i);
+var out=[];
+for(var k=0;k<3;k++)out.push(COMMENT_POOL[(seed+k*2)%COMMENT_POOL.length]);
+return out.concat(state.myComments[m.id]||[]);
+}
+
+/* 罗盘装饰：刻度 + 八卦爻线 */
+(function(){
+var t="",i,a;
+for(i=0;i<60;i++){a=i*Math.PI/30;var r1=i%5===0?129:135;
+t+='<line x1="'+(150+r1*Math.cos(a)).toFixed(1)+'" y1="'+(150+r1*Math.sin(a)).toFixed(1)
++'" x2="'+(150+141*Math.cos(a)).toFixed(1)+'" y2="'+(150+141*Math.sin(a)).toFixed(1)
++'" stroke="var(--faint)" stroke-width="'+(i%5===0?1.6:.8)+'"/>';}
+$("#ticks").innerHTML=t;
+var y="",gua=[[1,1,1],[0,1,0],[1,0,1],[0,0,1],[1,1,0],[0,1,1],[1,0,0],[0,0,0]];
+gua.forEach(function(g,gi){
+var ang=gi*Math.PI/4-Math.PI/2,cx=150+77*Math.cos(ang),cy=150+77*Math.sin(ang);
+g.forEach(function(bit,bi){
+var yy=cy-9+bi*9;
+if(bit){y+='<line x1="'+(cx-13)+'" y1="'+yy+'" x2="'+(cx+13)+'" y2="'+yy+'" stroke="var(--gold-soft)" stroke-width="3.4" stroke-linecap="round"/>';}
+else{y+='<line x1="'+(cx-13)+'" y1="'+yy+'" x2="'+(cx-3)+'" y2="'+yy+'" stroke="var(--gold-soft)" stroke-width="3.4" stroke-linecap="round"/>'
++'<line x1="'+(cx+3)+'" y1="'+yy+'" x2="'+(cx+13)+'" y2="'+yy+'" stroke="var(--gold-soft)" stroke-width="3.4" stroke-linecap="round"/>';}
+});
+});
+$("#yaos").innerHTML=y;
+})();
+
+function spark(trend,up){
+var w=72,h=28,mn=Math.min.apply(null,trend)-2,mx=Math.max.apply(null,trend)+2;
+var pts=trend.map(function(v,i){return (i/(trend.length-1)*w).toFixed(1)+","+(h-(v-mn)/(mx-mn)*h).toFixed(1)}).join(" ");
+return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+(up?"var(--yes)":"var(--no)")+'" stroke-width="2" stroke-linejoin="round"/></svg>';
+}
+function renderChips(){
+var list=MARKETS.filter(function(m){return state.cat==="全部"||m.cat===state.cat});
+$("#catChips").innerHTML=CATS.map(function(c){
+var n=c==="全部"?MARKETS.length:MARKETS.filter(function(m){return m.cat===c}).length;
+return '<button class="chip'+(state.cat===c?" on":"")+'" data-cat="'+c+'">'+t(c)+' · '+n+'</button>';
+}).join("")+'<span class="count">'+t("当前显示 ")+list.length+t(" 个示例盘口 · 概率为演示数据")+'</span>';
+$$("#catChips .chip").forEach(function(b){b.onclick=function(){state.cat=b.dataset.cat;renderChips();renderMarkets()}});
+}
+function renderMarkets(){
+var list=MARKETS.filter(function(m){return state.cat==="全部"||m.cat===state.cat});
+$("#marketGrid").innerHTML=list.map(function(m){
+var up=m.chg>=0;
+return '<button class="card'+(state.cur.id===m.id?" sel":"")+'" data-open="'+m.id+'" aria-label="'+esc(t(m.q))+'">'
++'<span class="card-top"><span class="tag">'+t(m.cat)+'</span><span>'+t("演示盘")+'</span><span class="dl">'+t("截止 ")+m.dl+'</span></span>'
++'<h3>'+esc(t(m.q))+'</h3>'
++'<span class="prob-row"><span class="big">'+m.yes+'<small>'+t("% 是")+'</small></span>'
++'<span class="chg '+(up?"up":"down")+'">'+(up?"▲":"▼")+' '+Math.abs(m.chg).toFixed(1)+'</span>'+spark(m.trend,up)+'</span>'
++'<span class="bar"><i style="width:'+m.yes+'%"></i></span>'
++'<span class="bar-labels"><span>Yes '+m.yes+t(" 分/份")+'</span><span>No '+(100-m.yes)+t(" 分/份")+'</span></span>'
++'<span class="src"><b>'+t("判定来源：")+'</b>'+esc(t(m.src))+'</span>'
++'<span class="yn"><span class="y">Yes '+m.yes+'</span><span class="n">No '+(100-m.yes)+'</span></span>'
++'<span class="card-foot"><span>'+t("成交 ")+'<span class="num">'+t(m.vol)+'</span>'+t(" 分")+'</span><span><span class="num">'+fmt(m.traders)+'</span>'+t(" 人参与")+'</span></span>'
++'</button>';
+}).join("");
+$$("#marketGrid [data-open]").forEach(function(c){
+c.onclick=function(){
+state.cur=MARKETS.filter(function(x){return x.id===c.dataset.open})[0];
+state.side="y";renderMarkets();renderDetail();
+document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"});
+};
+});
+}
+
+function chartSVG(m){
+var w=560,h=190,pad=10,mn=Math.min.apply(null,m.trend)-4,mx=Math.max.apply(null,m.trend)+4;
+var pts=m.trend.map(function(v,i){return [pad+i/(m.trend.length-1)*(w-pad*2),h-pad-(v-mn)/(mx-mn)*(h-pad*2)]});
+var line=pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ");
+var area="M"+pts[0][0]+","+h+" L"+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" L")+" L"+pts[pts.length-1][0]+","+h+" Z";
+var grid=[0.25,0.5,0.75].map(function(f){
+var yy=(h*f).toFixed(1);
+return '<line x1="0" y1="'+yy+'" x2="'+w+'" y2="'+yy+'" stroke="var(--line)" stroke-dasharray="3 6"/>';
+}).join("");
+var last=pts[pts.length-1];
+return '<svg viewBox="0 0 '+w+' '+h+'" width="100%" role="img" aria-label="'+t("概率走势演示图")+'">'+grid
++'<path d="'+area+'" fill="rgba(201,164,92,.14)"/>'
++'<polyline points="'+line+'" fill="none" stroke="var(--gold)" stroke-width="2.6" stroke-linejoin="round"/>'
++'<circle cx="'+last[0]+'" cy="'+last[1]+'" r="5" fill="var(--gold)"/></svg>';
+}
+function price(side){return side==="y"?state.cur.yes:100-state.cur.yes}
+function renderDetail(){
+var m=state.cur;
+var comments=commentsFor(m).map(function(c){
+return '<div class="comment"><span class="mini-av">'+esc(t(c.who).charAt(0))+'</span><div class="body">'
++'<div class="who">'+esc(t(c.who))+'<span class="side '+(c.side==="y"?"up":"down")+'">'+t("持仓 ")+(c.side==="y"?"Yes":"No")+'</span><span>'+esc(t(c.when))+'</span></div>'
++'<p>'+esc(c.mine?c.text:t(c.text))+'</p></div></div>';
+}).join("");
+$("#detailMain").innerHTML=
+'<div class="card-top"><span class="tag">'+t(m.cat)+'</span><span>'+t("演示盘口 · 示例数据")+'</span><span class="dl">'+t("截止 ")+m.dl+'</span></div>'
++'<h3 class="q">'+esc(t(m.q))+'</h3><p class="desc">'+esc(t(m.desc))+'</p>'
++'<div class="chart-head"><b>'+m.yes+'%</b><span>'+t("Yes 概率")+'</span>'
++'<span class="'+(m.chg>=0?"up":"down")+' num">'+(m.chg>=0?"▲ +":"▼ ")+m.chg.toFixed(1)+t(" 近期")+'</span>'
++'<span class="num">'+fmt(m.traders)+t(" 人参与 · 成交 ")+t(m.vol)+t(" 分")+'</span></div>'
++chartSVG(m)
++'<div class="fact-grid"><div><span>'+t("判定来源")+'</span><b>'+esc(t(m.src))+'</b></div>'
++'<div><span>'+t("截止时间")+'</span><b class="num">'+m.dl+'</b></div>'
++'<div><span>'+t("争议处理")+'</span><b>'+t("公示挑战期 + 公开复核")+'</b></div></div>'
++'<div class="rules"><b>'+t("判定规则全文（开盘前写死）")+'</b><p>'+esc(t(m.rules))+'</p></div>'
++'<div class="rules edge"><b>'+t("边缘情况兜底")+'</b><p>'+esc(t(m.edge))+'</p></div>'
++'<div class="comments"><h4>'+t("社区评论")+'<span class="demo-tag">'+t("示例")+'</span></h4>'+comments
++'<form class="comment-form" id="commentForm"><input id="commentIn" maxlength="120" placeholder="'+esc(t("说说你的判断和理由（演示，保存在本页）"))+'" aria-label="'+esc(t("发表演示评论"))+'">'
++'<button class="btn ghost-gold small" type="submit">'+t("发表")+'</button></form></div>';
+$("#commentForm").addEventListener("submit",function(e){
+e.preventDefault();
+var v=$("#commentIn").value.trim();if(!v)return;
+if(!state.myComments[m.id])state.myComments[m.id]=[];
+state.myComments[m.id].push({who:"我",side:state.side,when:"刚刚",text:v,mine:true});
+renderDetail();
+toast(t("演示评论已发布，持仓方向已标注。"));
+});
+renderTrade();
+}
+function renderTrade(){
+var m=state.cur,p=price(state.side),amt=state.amt;
+var shares=p>0?amt/p*100:0,profit=shares-amt,can=amt>0&&amt<=state.balance;
+$("#tradePanel").innerHTML=
+'<h3>'+t("下注面板")+'</h3><p class="sub">'+t("演示积分 · 可用 ")+'<b class="num" style="color:var(--gold-soft)">'+fmt(state.balance)+'</b>'+t(" 分")+'</p>'
++'<div class="side-pick"><button class="y'+(state.side==="y"?" on":"")+'" data-side="y">Yes · '+m.yes+t(" 分/份")+'</button>'
++'<button class="n'+(state.side==="n"?" on":"")+'" data-side="n">No · '+(100-m.yes)+t(" 分/份")+'</button></div>'
++'<div class="amt-row">'+[100,500,1000,2000].map(function(a){
+return '<button data-amt="'+a+'" class="'+(amt===a?"on":"")+'">'+fmt(a)+'</button>'}).join("")+'</div>'
++'<div class="amt-input"><input id="amtIn" type="number" min="1" step="1" value="'+amt+'" aria-label="'+esc(t("投入演示积分"))+'"><span>'+t("演示积分")+'</span></div>'
++'<div class="calc"><div><span>'+t("买入份额")+'</span><b>'+shares.toFixed(1)+t(" 份")+'</b></div>'
++'<div><span>'+t("猜中可得（每份兑 100 分）")+'</span><b>'+fmt(shares)+t(" 分")+'</b></div>'
++'<div><span>'+t("猜中净赚 / 猜错全失")+'</span><b>+' +fmt(profit)+' / −'+fmt(amt)+t(" 分")+'</b></div>'
++'<div><span>'+t("隐含概率")+'</span><b>'+p+'%</b></div></div>'
++'<button class="confirm" id="confirmBtn" '+(can?"":"disabled")+'>'
++(state.balance<=0?t("演示积分已用完"):amt>state.balance?t("演示积分不足"):t("演示买入 ")+(state.side==="y"?"Yes":"No")+" · "+fmt(amt)+t(" 分"))+'</button>'
++'<p class="trade-note">'+t("纯视觉演示，不涉及真实资金。价格即概率：Yes ")+m.yes+t(" 分 = 市场认为有 ")+m.yes+t("% 可能发生。")+'</p>'
++(state.lastPos?'<div class="demo-pos">'+t("最近演示持仓：")+'<b>'+(state.lastPos.side==="y"?"Yes":"No")+' · '+esc(t(state.lastPos.q))+t("（成本 ")+fmt(state.lastPos.amt)+t(" 分，猜中得 ")+fmt(state.lastPos.payout)+t(" 分）")+'</b></div>':"");
+$$("#tradePanel [data-side]").forEach(function(b){b.onclick=function(){state.side=b.dataset.side;renderTrade()}});
+$$("#tradePanel [data-amt]").forEach(function(b){b.onclick=function(){state.amt=parseInt(b.dataset.amt,10);renderTrade()}});
+$("#amtIn").addEventListener("input",function(e){
+state.amt=Math.max(0,parseInt(e.target.value,10)||0);
+var p2=price(state.side),sh=p2>0?state.amt/p2*100:0;
+var rows=$$("#tradePanel .calc b");
+rows[0].textContent=sh.toFixed(1)+t(" 份");rows[1].textContent=fmt(sh)+t(" 分");
+rows[2].textContent="+"+fmt(sh-state.amt)+" / −"+fmt(state.amt)+t(" 分");
+var btn=$("#confirmBtn"),ok=state.amt>0&&state.amt<=state.balance;
+btn.disabled=!ok;
+btn.textContent=state.amt>state.balance?t("演示积分不足"):t("演示买入 ")+(state.side==="y"?"Yes":"No")+" · "+fmt(state.amt)+t(" 分");
+});
+$("#confirmBtn").onclick=function(){
+if(state.amt<=0||state.amt>state.balance)return;
+var p3=price(state.side);
+state.balance-=state.amt;
+state.lastPos={side:state.side,q:state.cur.q,amt:state.amt,payout:state.amt/p3*100};
+renderTrade();
+toast(t("演示下单成功，猜中可得 ")+fmt(state.lastPos.payout)+t(" 分。"));
+};
+}
+
+/* 神预言家榜（示意，中性昵称） */
+var RANKS=[
+["星野漫游","天气与时事盘 · 连对 6 盘","+8,420","命中率 71%"],
+["老陈看盘","经济盘专场 · 汇率猎手","+6,105","命中率 66%"],
+["Mira 小满","AI 盘常客 · 榜单跟踪","+5,388","命中率 64%"],
+["雾里看花","全能型选手 · 冷门盘专家","+4,902","命中率 62%"],
+["阿泽","文化盘常客 · 游戏销量盘","+3,764","命中率 59%"],
+["南洋客","生活盘 · 海外华人视角","+3,120","命中率 57%"],
+["K姐","文化与生活盘行家","+2,540","命中率 55%"],
+["夜航船","政治盘 · 夜盘选手","+1,986","命中率 53%"],
+["青衫客","经济盘 · 指数与汇率","+1,642","命中率 52%"],
+["半盏茶","AI 与科技盘 · 新晋黑马","+1,208","命中率 51%"]
+];
+function renderRanks(){
+$("#rankList").innerHTML=RANKS.map(function(r,i){
+return '<div class="rank'+(i<3?" top":"")+'"><span class="no">'+(i+1)+'</span>'
++'<span class="mini-av">'+esc(t(r[0]).charAt(0))+'</span>'
++'<span class="who"><b>'+esc(t(r[0]))+'</b><span>'+esc(t(r[1]))+'</span></span>'
++'<span class="pts">'+r[2]+t(" 分")+'<span>'+esc(t(r[3]))+'</span></span></div>';
+}).join("");
+}
+renderRanks();
+
+/* 白皮书章节大纲 */
+var CHAPTERS=[
+["第 1 章 · 为什么需要天机","华人议题没有定价权、判定不透明、中文社区观点无法沉淀为概率——三大痛点与市场机会，全球华人社区的规模与需求证据。"],
+["第 2 章 · 产品与选题体系","五大选题类目、时事选题的开盘标准、选题征集与审核流程：什么样的题能开、什么样的题坚决不开。"],
+["第 3 章 · 判定机制","判定四要素、乐观判定与挑战期、保证金与争议复核、判定信誉记录。取主流平台之精华，避创建者自判与大户投票之糟粕。"],
+["第 4 章 · 流动性与激励","流动性奖励按质量发放的设计、做市免费吃单付费、开盘保证金、反刷量与反作弊规则。"],
+["第 5 章 · 社区与治理","神预言家体系、天机阁、社区共创与治理流程，核心贡献者的确权方式。"],
+["第 6 章 · 经济模型","积分体系向正式平台的演进路径与经济模型设计原则。细节以正式版白皮书为准，本页不作任何承诺。"],
+["第 7 章 · 技术架构","去中心化运行架构、判定预言机方案、规则与结算记录的公开可审计设计。"],
+["第 8 章 · 路线图与风险","四阶段路线图、每阶段的验证目标，以及我们对主要风险的认识与应对。"]
+];
+function renderChapters(){
+var open=$$("#chapterList .chapter").map(function(el,i){return el.classList.contains("open")?i:-1});
+if(!open.length)open=[0];
+$("#chapterList").innerHTML=CHAPTERS.map(function(c,i){
+return '<div class="chapter'+(open.indexOf(i)>=0?" open":"")+'"><button type="button"><span class="cn">CH '+(i+1)+'</span><b>'+esc(t(c[0]))+'</b><span class="arrow">›</span></button>'
++'<div class="body">'+esc(t(c[1]))+'</div></div>';
+}).join("");
+$$("#chapterList .chapter button").forEach(function(b){
+b.onclick=function(){b.parentNode.classList.toggle("open")};
+});
+}
+renderChapters();
+
+/* FAQ */
+var FAQS=[
+["天机到底是什么？","天机是面向全球华人的预测社区，正在向去中心化预测市场演进。华人关心的议题——中美关系、国产 AI、平台监管、汇率房价、文化生活——被开成 Yes / No 盘口，每个盘口写死判定标准、判定来源和截止时间，社区用概率表达判断，结算只认开盘时写死的规则。"],
+["现在怎么参与？","当前处于社区预热阶段：关注 X 账号 @LeeRichard53749，每天看时事盘口帖，在评论区给出你的概率和理由，也可以留言提议想玩的选题。本页的盘口和积分是产品演示，可以先点一点熟悉玩法。"],
+["积分是什么？能换钱吗？","积分是模拟盘阶段的练习工具：新人 10,000 分起步，用来练判断、上排行榜、验证判定流程。演示积分没有现金价值，本页也不涉及任何真实资金。正式平台的经济模型将在白皮书中完整说明。"],
+["判定争议怎么办？会不会有庄家说了算？","不会。每个盘口开盘前写死判定四要素和边缘情况兜底；判定走乐观模式——提案人押保证金提交结果并公示挑战期，任何人可押保证金挑战，争议按开盘规则公开复核。复核记录留档可查，这是天机信誉的根基。"],
+["谁可以开盘口？","积分模拟盘阶段起，社区成员可申请开盘：需押开盘保证金、写全判定四要素、披露自己在该盘口的持仓方向。问题无法判定或来源不可查的盘口会被退回，正常结算后保证金退回。"],
+["和主流预测平台有什么不同？","三点：选题是华人议题而非美国议题；判定规则开盘前写死、争议公开挑战，而非平台或大户说了算；全中文社区，判断力有榜单和战绩记录。流动性奖励也按盘口质量发，不按成交量发，防刷量。"],
+["什么时候正式上线？","按四步路线图推进：社区预热（进行中）→ 积分模拟盘 → 白皮书与社区共建 → 平台上线。每一步有明确的验证目标，不跳步、不喊口号。具体时间以 X 账号公告为准。"],
+["我想参与建设 / 合作，怎么联系？","通过 X 账号 @LeeRichard53749 私信联系。普通咨询会直接回复，合作与共建意向会认真评估。提醒一句：天机不会私下承诺任何收益，谨防冒充账号。"]
+];
+function renderFaqs(){
+var open=$$("#faqList .faq-item").map(function(el,i){return el.classList.contains("open")?i:-1});
+if(!open.length)open=[0];
+$("#faqList").innerHTML=FAQS.map(function(f,i){
+return '<div class="faq-item'+(open.indexOf(i)>=0?" open":"")+'"><button type="button"><span>'+esc(t(f[0]))+'</span><span class="arrow">›</span></button>'
++'<div class="body">'+esc(t(f[1]))+'</div></div>';
+}).join("");
+$$("#faqList .faq-item button").forEach(function(b){
+b.onclick=function(){b.parentNode.classList.toggle("open")};
+});
+}
+renderFaqs();
+
+/* 选题征集（演示） */
+$("#topicBtn").onclick=function(){
+var q=$("#topicQ").value.trim(),src=$("#topicSrc").value.trim();
+if(!q){toast(t("先写下盘口问题：一句话，能判是 / 否。"));return}
+var item=document.createElement("div");item.className="topic-item";
+item.innerHTML="<b><span data-zh=\"我的选题：\">"+t("我的选题：")+"</span>"+esc(q)+"</b><span><span data-zh=\"判定来源：\">"+t("判定来源：")+"</span>"
++(src?esc(src):"<span data-zh=\"（待补充——能判定的题才是好题）\">"+t("（待补充——能判定的题才是好题）")+"</span>")+"</span>";
+var list=$("#topicList");list.insertBefore(item,list.firstChild);
+var text=q+t(" 判定来源：")+(src||t("待定"));
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){toast(t("选题卡已生成并复制，去 X 留言参与征集。"))},
+function(){toast(t("选题卡已生成（演示）。"))});
+}else toast(t("选题卡已生成（演示）。"));
+$("#topicQ").value="";$("#topicSrc").value="";
+};
+
+var toastTimer;
+function toast(msg){
+var t=$("#toast");t.textContent=msg;t.classList.add("on");
+clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on")},3400);
+}
+$("#copyHandle").onclick=function(){
+var text="@LeeRichard53749";
+function done(){toast(t("已复制 ")+text+t("，去 X 搜索关注天机。"))}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done,function(){fallback()});
+}else fallback();
+function fallback(){
+var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+ta.select();try{document.execCommand("copy");done()}catch(e){toast(t("X 账号：")+text)}
+document.body.removeChild(ta);
+}
+};
+
+
+/* 语言切换：静态文案按词典替换，动态区重渲染 */
+var origText=new WeakMap(),origAttr=new WeakMap();
+function applyStatic(){
+var skipIds={catChips:1,marketGrid:1,detailMain:1,tradePanel:1,rankList:1,chapterList:1,faqList:1,toast:1};
+function skipped(el){
+while(el&&el!==document.body){
+if(el.id&&skipIds[el.id])return true;
+if(el.classList&&el.classList.contains("lang-switch"))return true;
+el=el.parentElement;
+}
+return false;
+}
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var nodes=[],n;
+while((n=walker.nextNode()))nodes.push(n);
+nodes.forEach(function(node){
+var p=node.parentElement;
+if(!p||skipped(p)||p.tagName==="SCRIPT"||p.tagName==="STYLE")return;
+var orig;
+if(p.dataset&&p.dataset.zh&&p.childNodes.length===1){orig=p.dataset.zh}
+else{
+orig=origText.get(node);
+if(orig===undefined){orig=node.nodeValue;origText.set(node,orig)}
+}
+var trimmed=orig.trim();
+if(!trimmed||!I18N[trimmed]){if(LANG==="zh")node.nodeValue=orig;return}
+var i=orig.indexOf(trimmed);
+node.nodeValue=orig.slice(0,i)+t(trimmed)+orig.slice(i+trimmed.length);
+});
+$$("[placeholder],[aria-label]").forEach(function(el){
+if(skipped(el))return;
+var store=origAttr.get(el);
+if(!store){store={};origAttr.set(el,store)}
+["placeholder","aria-label"].forEach(function(attr){
+var v=el.getAttribute(attr);
+if(v===null)return;
+if(store[attr]===undefined)store[attr]=v;
+if(I18N[store[attr]])el.setAttribute(attr,t(store[attr]));
+});
+});
+}
+function setLang(lang){
+LANG=lang;
+document.documentElement.lang=lang==="tw"?"zh-TW":lang==="en"?"en":"zh-CN";
+document.title=t("天机 TIANJI · 全球华人预测市场");
+var meta=document.querySelector('meta[name="description"]');
+if(meta)meta.setAttribute("content",t("天机 TIANJI：全球华人预测社区。华人议题华人开盘，每个盘口写死判定标准、判定来源与截止时间，用概率说话。"));
+$$(".lang-switch button").forEach(function(b){
+var on=b.dataset.lang===lang;
+b.classList.toggle("on",on);
+b.setAttribute("aria-pressed",on?"true":"false");
+});
+var ci=$("#commentIn"),cv=ci?ci.value:"";
+renderChips();renderMarkets();renderDetail();renderRanks();renderChapters();renderFaqs();
+if(cv){var ci2=$("#commentIn");if(ci2)ci2.value=cv}
+applyStatic();
+}
+$$(".lang-switch button").forEach(function(b){
+b.onclick=function(){if(b.dataset.lang!==LANG)setLang(b.dataset.lang)};
+});
+
+renderChips();renderMarkets();renderDetail();
+})();
+</script>
+</body>
+</html>
