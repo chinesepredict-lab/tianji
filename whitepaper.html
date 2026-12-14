@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天机 TIANJI 白皮书 v0.2</title>
+<style>body{background:#0b0e14;color:#e8e3d5;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;line-height:1.85}
+.wrap{max-width:820px;margin:0 auto;padding:24px 20px 80px}a{color:#d4af37}h1{color:#d4af37;font-size:30px}h2{color:#d4af37;margin-top:44px;border-bottom:1px solid #333;padding-bottom:8px}h3{margin-top:30px}
+blockquote{border-left:3px solid #d4af37;background:#141926;margin:16px 0;padding:10px 16px;color:#cfc9b8}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #333;padding:8px;text-align:left}th{background:#141926;color:#d4af37}
+.top{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#0b0e14;padding:12px 0;border-bottom:1px solid #222}
+button{background:#141926;color:#e8e3d5;border:1px solid #d4af37;border-radius:20px;padding:6px 18px;cursor:pointer;font-size:15px}button.on{background:#d4af37;color:#0b0e14;font-weight:700}
+hr{border:none;border-top:1px solid #333;margin:32px 0}code{background:#141926;padding:1px 5px;border-radius:4px}</style></head>
+<body><div class="wrap"><div class="top"><a href="./">← 天机 TIANJI</a><div><button id="bzh" class="on" onclick="setLang('zh')">中文</button> <button id="ben" onclick="setLang('en')">English</button></div></div>
+<article id="zh"><h1>天机 TIANJI 白皮书</h1>
+<p><strong>全球华人预测社区与去中心化预测市场</strong></p>
+<p>版本：v0.2</p>
+<p>日期：2026 年 12 月</p>
+<blockquote><p>本文件用于向社区说明天机的定位、产品设计与机制框架。文件中的参数、时间表与机制细节可能随社区讨论和开发进展调整，调整将通过公开渠道同步。本文不构成任何投资建议，也不承诺任何收益。文中涉及同行平台的数据均来自其公开披露（截至 2026 年 12 月），仅作机制参考，不构成对任何第三方项目的评价或背书。</p></blockquote>
+<blockquote><p><strong>v0.2 修订说明</strong>：本版在 v0.1 基础上，系统参考了近期同行平台（Opinion、predict.fun、Limitless 等）公开披露的白皮书与代币模型，新增「竞品机制参考与取舍」一节；代币经济改为参考区间框架；判定机制补充挑战保证金参数参考；新增抵押品生息的可选设计及风险说明；安全审计前置写入路线图。</p></blockquote>
+<hr>
+<h2>一、摘要</h2>
+<p>天机（TIANJI）是一个面向全球华人社区的预测市场项目。它的出发点很简单：华人关心的议题，应当由华人开盘、由华人定价。</p>
+<p>主流预测平台的盘口长期以美国政治、体育与宏观议题为主。华人社区每天讨论的问题——中美关系走向、国产人工智能产业进展、平台经济政策、汇率与资产价格、科技产品竞争、文化与生活事件——在现有平台上要么没有盘口，要么只有零星、规则含糊的盘口。讨论停留在观点层面，无法沉淀为可验证的概率，也无法检验谁的判断更准。</p>
+<p>天机希望补上这一块。项目分阶段推进：先以社区内容与选题讨论聚集用户，再以积分模拟盘验证选题与判定机制，随后发布并迭代本白皮书，在社区共建的基础上逐步上线去中心化预测市场平台。</p>
+<p>天机的机制设计建立在对现有预测市场公开规则与实践的研究之上，取其成熟部分，避其已知问题。核心原则有三条：</p>
+<ol>
+<li><strong>判定规则先行。</strong> 每个盘口在开盘前写死判定标准、判定来源与截止时间，并预先说明边缘情况的处理方式。规则是合同，事后不更改根本意图。</li>
+<li><strong>判定过程公开。</strong> 判定提案、证据、挑战与复核全程留痕，任何人可查。</li>
+<li><strong>激励指向真实贡献。</strong> 奖励发给提供流动性、提出好选题、作出准确判定的人，不按刷量数据发放。</li>
+</ol>
+<h2>二、背景与痛点</h2>
+<h3>2.1 预测市场的价值</h3>
+<p>预测市场的本质，是让参与者用真金白银或积分对未来事件下注，从而把分散的信息与判断汇聚成一个价格。这个价格即市场对事件发生概率的集体估计。相比民调、热搜与评论区声量，带成本的表态更诚实：判断错了要付出代价，因此价格中包含的信息密度更高。</p>
+<p>过去几年，预测市场在全球范围内快速发展，事件合约的选题、流动性与判定机制都趋于成熟。但其选题供给存在明显的结构性偏向。</p>
+<h3>2.2 华人议题的供给缺口</h3>
+<p>以当前最大的去中心化预测平台为例，其盘口绝大多数围绕美国选举、美联储政策、美国体育赛事与加密资产价格。华人用户即使参与，也只能在别人的议题上交易。华人社区真正关心的问题，例如：</p>
+<ul>
+<li>中美经贸安排是否延续、关税政策如何调整；</li>
+<li>国产 AI 芯片与大模型的产业进展；</li>
+<li>平台经济、房地产、汇率等与生活直接相关的政策与价格；</li>
+<li>科技公司产品竞争、文化事件与社会议题；</li>
+</ul>
+<p>这些问题在现有平台上缺乏系统性的盘口供给。偶有相关盘口出现，往往热度很高，说明需求真实存在，只是供给长期缺位。近期主流平台开始增设中文界面与华人文化类盘口，恰好印证了这一需求的真实性——但选题主导权与判定口径仍不在华人社区手中，这正是天机要解决的问题。</p>
+<h3>2.3 判定不透明的信任问题</h3>
+<p>预测市场的信任根基不在交易界面，而在判定环节。参与者最常见的顾虑是：规则写得含糊，事件发生后判定口径与预期不一致，输了不知道输在哪里。成熟平台的共识是：标题只是问题描述，判定规则才是合同。判定标准、判定来源、截止时间与边缘情况处理，必须在开盘前完整公开。</p>
+<p>华人议题的判定来源更具特殊性：许多事件的第一手信息来自中文官方公告、中文媒体与中文数据机构。判定规则的设计必须正视这一点，明确来源层级与证据标准，而不是简单套用其他平台的模板。</p>
+<h3>2.4 社区冷启动的现实约束</h3>
+<p>预测市场是典型的双边市场：没有对手盘，盘口即是死盘；没有盘口，用户也不会来。直接上线真钱平台，冷启动成本极高，且判定信誉无从积累。天机因此选择社区先行：先用内容与选题讨论验证需求，再用积分模拟盘验证机制，最后才进入平台阶段。每一步的产出，是下一步的入场券。</p>
+<h2>三、产品设计</h2>
+<h3>3.1 定位</h3>
+<p>天机定位为全球华人预测社区，最终形态为去中心化预测市场。选题范围覆盖政治、经济、人工智能、科技、文化与生活等华人关注领域。选题主权是核心差异化：议题由社区提出、讨论与筛选，判定标准按中文信息环境设计。</p>
+<h3>3.2 盘口类型</h3>
+<p>平台计划支持以下盘口类型，按阶段逐步开放：</p>
+<ul>
+<li><strong>二元盘口</strong>：事件是否发生，结果为「是 / 否」。这是最基础、流动性最容易聚集的类型，积分阶段即以此为主。</li>
+<li><strong>多选盘口</strong>：多个互斥结果中哪一个发生，例如候选名单、排名竞争。</li>
+<li><strong>数值区间盘口</strong>：结果落入哪个数值区间，例如出货量、价格、票房等可量化指标。</li>
+</ul>
+<h3>3.3 盘口创建</h3>
+<p>盘口创建采用「社区提议 + 规则审核 + 保证金约束」的模式：</p>
+<ol>
+<li><strong>提议</strong>：社区成员提交选题，必须同时填写判定四要素——问题、判定标准、判定来源、截止时间，并说明边缘情况（取消、延期、来源失效、数据修正）的处理方式。无法写清四要素的选题不开盘。</li>
+<li><strong>审核</strong>：运营与社区审核人检查选题是否可判定、来源是否可靠、表述是否存在歧义。审核只针对规则质量，不针对观点立场。</li>
+<li><strong>保证金</strong>：创建者需押注积分（平台阶段为代币）作为创建保证金。若盘口最终因定义不清被判无效，或创建者在判定环节失职，保证金将被罚没。这一设计借鉴了 Augur 的有效性保证金机制，目的是从源头治理低质量选题。</li>
+<li><strong>流动性补贴</strong>：创建者可向盘口注入补贴，为早期交易者提供对手盘，解决「第一单」问题。</li>
+</ol>
+<p>创建者可以交易自己创建的盘口，但必须公开披露持仓，并接受判定复核（见第四节）。利益冲突的披露与复核，是社区信任的底线。</p>
+<h3>3.4 交易机制</h3>
+<p>积分阶段采用自动做市与限价单结合的模式，降低新用户参与门槛；平台阶段计划采用订单簿撮合与链上结算：每个二元盘口发行「是 / 否」两类条件代币，由抵押品足额铸造完整集，判定后胜方代币按面值兑付，负方归零。偿付能力由合约中锁定的抵押品保证，而非平台资产负债表。</p>
+<p>费用原则：挂单方（maker）免费，吃单方（taker）付费。费用与概率相关，在 50% 概率附近最高、向两端递减——这是 Polymarket、Kalshi、Opinion 等平台的通行做法。时事与政治类盘口可采用低费率，以降低参与门槛。积分阶段不收取费用，以积分激励为主。</p>
+<p>长尾盘口流动性天然稀薄，单纯订单簿容易出现空盘。参考 Limitless 的混合结构，天机平台阶段考虑「订单簿（主流盘口）+ 自动做市（长尾盘口）」并行：主流盘口靠做市商提供深度，长尾盘口靠自动做市保证随时有对手盘，代价是价差较宽。两类盘口在界面上明确标注机制类型，参与者自行选择。</p>
+<h3>3.5 社区与声誉</h3>
+<p>预测社区的长期资产是声誉记录。天机将为每位参与者维护公开的预测战绩：参与盘口数、判定准确率、概率校准度。平台整体的历史判定准确率与校准曲线同样公开。排行榜按长期校准质量排序，而非短期盈亏，以鼓励认真判断而非赌博式下注。</p>
+<h3>3.6 抵押品生息（可选设计）</h3>
+<p>传统预测市场中，参与者的抵押品在判定前被锁定、不产生任何收益，资金占用成本由参与者自行承担。predict.fun 将持仓抵押品经借贷协议（如 Venus）生息、平台抽取 10% 管理费，是这一方向的公开实践。</p>
+<p>天机将此列为<strong>可选设计</strong>，平台阶段视条件决定是否引入，原则如下：</p>
+<ul>
+<li><strong>默认关闭、主动开启</strong>：参与者可选择抵押品是否进入生息通道，不开启者抵押品仅锁定在结算合约中。</li>
+<li><strong>收益归属透明</strong>：生息收益扣除平台管理费后归参与者，费率与分配方式事前公开；收益随借贷市场浮动，<strong>不承诺任何收益率</strong>。</li>
+<li><strong>风险隔离</strong>：生息通道与结算抵押品分账管理；生息协议出现流动性紧张或合约问题时，平台可暂停生息通道，结算功能不受影响。</li>
+</ul>
+<p>必须明示的风险：抵押品进入第三方借贷协议后，额外暴露于该协议的智能合约风险、流动性挤兑风险（极端情况下赎回延迟）与收益波动风险。生息是资金效率的优化，不是无风险收益；是否开启由参与者自行权衡。积分阶段不涉及此设计。</p>
+<h2>四、判定机制</h2>
+<p>判定机制是天机设计的核心。本节说明判定规则的构成、来源层级、判定流程与争议处理。</p>
+<h3>4.1 判定四要素</h3>
+<p>每个盘口开盘前必须公开以下四项，缺一不开盘：</p>
+<ol>
+<li><strong>问题</strong>：精确表述的事件，包含主体、行为与量化门槛（如有）。</li>
+<li><strong>判定标准</strong>：什么情况判「是」、什么情况判「否」，包括部分达成、时间边界、数据口径等细节。</li>
+<li><strong>判定来源</strong>：以什么机构或渠道发布的信息为准（见 4.2 来源层级）。</li>
+<li><strong>截止时间</strong>：事件须在何时之前发生、判定在何时启动，注明时区。</li>
+</ol>
+<p>同时必须预先写明边缘情况处理：事件取消、延期超过窗口、判定来源失效或数据事后修正时，盘口按何种方式结算。可选的兜底方式包括：按 50/50 判定、按最后公平市价判定、或判无效并全额退款。每个盘口在开盘时选定并写明，不留事后裁量空间。</p>
+<h3>4.2 判定来源层级</h3>
+<p>判定来源按可信度分层，盘口规则中应指定主来源与备用来源：</p>
+<ol>
+<li><strong>官方来源</strong>：政府机构、监管部门、交易所、涉事机构本人的正式公告与数据发布。</li>
+<li><strong>机构数据</strong>：权威统计机构、行业研究机构发布的正式报告与数据集。</li>
+<li><strong>主流媒体</strong>：多家主流媒体一致报道，且能回溯至原始出处。</li>
+<li><strong>社区证据</strong>：公开可验证的影像、链上数据等原始材料，作为补充证据。</li>
+</ol>
+<p>主来源与备用来源结论冲突时，以层级高者为准；同层级冲突时，按盘口规则预先写明的处理方式执行，并进入争议复核流程。</p>
+<h3>4.3 乐观判定流程</h3>
+<p>天机采用乐观判定模式，其思想借鉴 UMA Optimistic Oracle，Opinion 的 AI 预言机判定亦采用同类结构：先假设第一个按规则提交的判定结果正确，无人挑战即生效；只有被挑战的少数判定才进入复核。这样绝大多数判定快速、低成本完成，争议判定才付出额外的时间与成本。</p>
+<p>流程如下：</p>
+<ol>
+<li><strong>提案</strong>：判定窗口开启后，提案人（积分阶段为创建者或运营指定人员，平台阶段为任何押注保证金的参与者）提交判定结果，并附证据链接。</li>
+<li><strong>挑战期</strong>：提案进入公示挑战期（积分阶段暂定 24 小时；平台阶段按盘口类型分档，参数见 4.4）。期间任何人可押注保证金提出挑战，须附反证或指出提案与规则的冲突之处。</li>
+<li><strong>生效或复核</strong>：挑战期无人挑战，判定生效，提案人保证金退回并获得判定奖励；有人挑战，则进入复核——积分阶段由版主与社区审核人依据盘口规则与证据作出裁定；平台阶段升级为代币持有者投票裁定，投票采用先承诺后揭示的方式防止跟票。</li>
+<li><strong>保证金分配</strong>：复核结果与提案一致，挑战者保证金罚没，部分奖励提案人；与挑战一致，提案人保证金罚没，部分奖励挑战者。监督判定本身有报酬，错误提案总会有人盯。</li>
+</ol>
+<p>关于 AI 辅助判定：Opinion 以 AI 预言机生成判定提案、再由人工与挑战机制兜底。天机对 AI 的定位是<strong>辅助工具而非判定主体</strong>：AI 可用于证据检索、来源比对与提案草拟，但判定提案的责任主体必须是押注保证金的参与者或运营人员。理由是华人议题的判定常涉及中文语境、政策表述与来源层级判断，AI 误判的责任无法归属，保证金约束也无从落地。AI 提效，人与保证金担责。</p>
+<h3>4.4 挑战保证金参数参考</h3>
+<p>保证金规模决定判定攻击成本：太小，错误提案与捣乱挑战成本过低；太大，无人愿意提案与挑战。公开实践可作参照：UMA/Polymarket 的判定提案保证金通常为固定额（如 750 美元等值）；Opinion 的挑战保证金为盘口未平仓量（open interest）的 1% 与 1,000 枚代币取大者，挑战期 2 小时，挑战成功按押注额 1:1 奖励。</p>
+<p>天机拟采用「比例 + 下限」的混合参数框架，具体数值在积分阶段实测后、平台上线前公布：</p>
+<ul>
+<li><strong>提案保证金</strong>：与盘口规模挂钩，取未平仓量的固定比例与最低下限的较大者；小盘口不因比例过低而失去约束，大盘口的攻击成本随规模同步上升。</li>
+<li><strong>挑战保证金</strong>：与提案保证金等额。挑战成本与提案成本对称，避免单侧廉价攻击。</li>
+<li><strong>挑战期时长</strong>：积分阶段 24 小时，给社区留足核查证据的时间；平台阶段按盘口类型分档——数据类盘口（来源明确、结果机械）可缩短至数小时，事件类盘口保持较长窗口。挑战期过短会使跨时区社区来不及反应，这是华人全球社区必须考虑的现实。</li>
+<li><strong>奖励比例</strong>：胜方除退回保证金外，获得败方保证金的一部分（参考公开实践的 1:1 上限框架），其余进入判定奖励池。奖励上限与保证金规模绑定，防止以小博大的刷奖行为。</li>
+</ul>
+<h3>4.5 规则澄清</h3>
+<p>盘口开盘后若出现规则未预见的情况，平台可发布规则澄清（补充说明），但澄清只能解释原规则、不能改变问题的根本意图，且必须公开留痕、注明发布时间。判定与复核时，澄清与原规则一并作为依据。</p>
+<h3>4.6 判定留痕</h3>
+<p>每个盘口的判定全过程公开可查：提案人、提案时间、证据链接、挑战记录、复核结论与理由。判定信誉记录自第一个盘口起长期保存，这是社区与未来参与者评估天机可信度的主要依据。</p>
+<h2>五、流动性与激励</h2>
+<h3>5.1 流动性原则</h3>
+<p>冷启动阶段的核心问题不是成交量，而是盘口质量：新用户进入一个盘口，看到有深度、价差小的双边报价，才愿意参与；看到空盘口或巨大价差，会直接离开。因此天机的激励设计遵循一条原则：<strong>补贴盘口质量，不补贴成交量。</strong></p>
+<p>按成交量或社交数据发放奖励，会招来机器人与批量账号，数据好看但没有真实用户——这是任务型增长模式已被行业验证的教训。天机的奖励只发给三类真实贡献：提供流动性、提出高质量选题、作出准确判定。predict.fun 将积分主要发给流动性提供者，与这一原则方向一致。</p>
+<h3>5.2 做市激励</h3>
+<p>平台阶段计划引入挂单奖励：参与者在指定盘口挂出限价单，按其报价距中间价的距离、挂单份额与双边程度评分，分享该盘口的奖励池。双边报价、价差越紧，得分越高；单边报价得分大幅折减。评分方法借鉴 Polymarket 的二次评分思路，具体参数在平台上线前公布。</p>
+<p>吃单费用的一部分将返还给做市方，形成「费用—返佣—更紧价差—更多参与者」的闭环。积分阶段以积分奖励模拟同一逻辑，验证参数后再平移至平台阶段。</p>
+<h3>5.3 创建激励</h3>
+<p>高质量选题是流动性的源头。创建者可获得：盘口参与人数与流动性达标后的创建奖励、其盘口产生费用的分成（平台阶段）。同时创建保证金约束低质量选题（见 3.3）。奖励与约束并行，使认真设计规则的人获得回报。用户自创市场已被 Limitless 等平台验证为长尾选题供给的有效方式，天机的社区提议模式与之同源，区别在于天机对判定四要素的审核更严。</p>
+<h3>5.4 判定激励</h3>
+<p>准确提案与成功挑战均获得奖励，来源为罚没的保证金与平台判定奖励池。判定贡献计入个人声誉记录。</p>
+<h3>5.5 代币经济参考框架</h3>
+<p>平台阶段计划引入社区代币，用于：判定与创建保证金、治理投票、流动性与判定激励、费用分成等用途。参考 Limitless 白皮书的定位表述，天机代币的角色是<strong>生态协调资产</strong>——连接平台费用、激励分配与治理参与，而非单纯的交易筹码。</p>
+<p>下表为同行平台公开披露的分配结构（截至 2026 年 12 月），作为天机设计分配方案时的参照系：</p>
+<div class="tbl"><table><thead><tr><th>分配项</th><th>Opinion</th><th>predict.fun</th></tr></thead><tbody>
+<tr><td>社区/生态（含空投、激励）</td><td>空投 23.5% + 生态激励 11.1% + 营销 8.9%</td><td>生态社区 51.95%</td></tr>
+<tr><td>投资者/早期支持者</td><td>23%</td><td>26.05%</td></tr>
+<tr><td>团队/核心贡献者</td><td>19.5%（含顾问）</td><td>10%</td></tr>
+<tr><td>基金会/金库</td><td>12%</td><td>8%</td></tr>
+<tr><td>做市/流动性</td><td>2%</td><td>4%</td></tr>
+<tr><td>上线初期流通比例</td><td>约 19.85%</td><td>约 16%</td></tr>
+<tr><td>团队与投资者锁仓</td><td>锁 12 个月后 24 个月线性释放</td><td>锁 24 个月后 36 个月线性释放</td></tr>
+</tbody></table></div>
+<p>基于上述参照，天机代币分配遵循以下框架原则（为设计区间，非发行承诺）：</p>
+<ol>
+<li><strong>社区份额给足</strong>：社区与生态相关分配（空投、流动性激励、创建与判定激励、社区共建）合计为最大单项，参考区间为总量的四至五成。理由：预测市场的价值来自参与者的选题、流动性与判定贡献，分配结构应与价值来源一致；社区份额过低的项目，冷启动后难以维持真实参与。</li>
+<li><strong>团队与投资者长锁仓</strong>：团队与早期支持者份额在上线时不流通，锁仓期参考同行实践（12–24 个月起），其后多年线性释放。锁仓安排在发行前完整公开，链上可验证。</li>
+<li><strong>上线初期低流通</strong>：初期流通比例参考同行区间（约一至两成），且流通部分以社区激励与做市流动性为主，避免上线即面临集中抛压。</li>
+<li><strong>激励释放与真实贡献绑定</strong>：社区份额不一次性发放，而是随流动性提供、选题创建、判定贡献等真实行为分期释放；按社交数据刷量的行为不计入。</li>
+</ol>
+<p>代币的具体发行方式、总量、最终分配比例与释放节奏，将在社区共建阶段另行公布并接受社区讨论；本文仅说明框架原则，不作发行承诺，不涉及任何价格预期。</p>
+<p>积分阶段的积分不可兑现、不可转让，仅用于模拟盘参与、声誉记录与社区活动。积分与未来代币之间如有衔接安排，将提前公开规则，不作事后追认式承诺。</p>
+<h2>六、竞品机制参考与取舍</h2>
+<p>天机不重复发明已被验证的机制，也不照搬与自身定位不符的设计。本节逐条说明对同行公开机制的借鉴与取舍及理由。参照对象包括 Polymarket、Kalshi、Manifold、Augur 等成熟平台，以及 Opinion、predict.fun、Limitless 等近期平台公开披露的白皮书与代币模型。</p>
+<h3>6.1 借鉴的部分</h3>
+<p><strong>判定规则先行（Polymarket / Kalshi）</strong>：标题是问题描述，规则是合同；判定标准、来源、截止时间与边缘情况处理开盘前写死。这是全行业共识，天机判定四要素即源于此，并针对中文信息环境细化了来源层级。</p>
+<p><strong>乐观判定 + 保证金挑战（UMA / Opinion）</strong>：默认提案正确、无挑战即生效，争议才升级复核。Opinion 的挑战保证金取未平仓量 1% 与固定下限的较大者、挑战成功 1:1 奖励，为天机 4.4 的参数框架提供了直接参照。借鉴理由：判定成本随争议率走，适合从积分盘平滑升级到平台阶段。</p>
+<p><strong>挂单奖励按盘口质量评分（Polymarket）</strong>：按报价距中间价的距离、份额与双边程度二次评分，补贴紧价差双边深度而非成交量。借鉴理由：冷启动买的是盘口质量，刷量激励只会招来机器人。</p>
+<p><strong>maker 免费、taker 动态费率（Polymarket / Kalshi / Opinion）</strong>：挂单方免费，吃单费在 50% 概率附近最高、向两端递减。借鉴理由：挂单者提供流动性，收费等于赶人；费用结构与不确定性匹配。</p>
+<p><strong>创建保证金治理选题（Augur）</strong>：开盘押保证金，选题定义不清被判无效则罚没。借鉴理由：从源头治理低质量选题，成本由制造问题的人承担。</p>
+<p><strong>积分模拟盘冷启动（Manifold）</strong>：免费积分、社区提议选题、创建者补贴流动性、公开校准度。借鉴理由：真钱平台冷启动成本极高，积分阶段先验证选题与判定信誉。</p>
+<p><strong>社区份额给足、长锁仓、低初期流通（predict.fun / Opinion）</strong>：predict.fun 生态社区占 51.95%、团队与早期支持者锁 24 个月后 36 个月线性释放、上线流通约 16%；Opinion 空投与生态激励合计逾三成、投资者与团队锁 12 个月后 24 个月线性释放。借鉴理由：分配结构与价值来源一致，锁仓与低流通抑制上线抛压（见 5.5）。</p>
+<p><strong>积分主要发给流动性提供者（predict.fun）</strong>：激励指向真实流动性而非交易刷量，与 5.1 原则一致。</p>
+<p><strong>混合交易结构（Limitless）</strong>：链下订单簿撮合 + 链上结算保证速度与偿付透明，长尾盘口以自动做市补充。借鉴理由：华人议题长尾特征明显，纯订单簿会出现大量空盘（见 3.4）。</p>
+<p><strong>用户自创市场（Limitless / Manifold）</strong>：社区提议并创建盘口已被验证为长尾选题供给的有效方式。天机在此基础上加判定四要素审核，严于完全开放创建。</p>
+<p><strong>代币定位为生态协调资产（Limitless）</strong>：连接费用、激励与治理，而非单纯筹码（见 5.5）。</p>
+<p><strong>风险披露前置（Limitless）</strong>：白皮书明示智能合约、预言机、基础设施与监管风险。天机第八节沿用这一做法并结合自身阶段细化。</p>
+<h3>6.2 不借鉴或改造的部分</h3>
+<p><strong>AI 作为判定主体（Opinion）——改造</strong>：Opinion 以 AI 预言机提案判定。天机只用 AI 做证据检索与提案辅助，判定责任主体必须是押保证金的人（见 4.3）。理由：中文语境与政策表述的判定责任无法归属 AI，保证金约束无从落地；一次 AI 误判且无人担责，足以摧毁社区对判定环节的信任。</p>
+<p><strong>2 小时挑战期（Opinion / UMA）——改造</strong>：成熟平台 2 小时挑战期服务于高频交易与快速结算。天机积分阶段用 24 小时、平台阶段分档。理由：全球华人社区跨时区分布，挑战期过短等于剥夺半个地球社区的核查机会；天机早期拼的是判定信誉，不是结算速度。</p>
+<p><strong>抵押品生息默认开启（predict.fun）——改造为可选</strong>：生息提升资金效率，但把结算抵押品暴露于第三方借贷协议的合约与流动性风险。天机列为默认关闭、主动开启的可选设计并隔离风险（见 3.6）。理由：信任根基是偿付确定性，资金效率是次级优化。</p>
+<p><strong>创建者自判（Manifold）——不借鉴</strong>：创建者判定自己盘口是 Manifold 的主要投诉来源。天机创建者可提案，但须经挑战期与复核，且持仓公开披露。理由：利益冲突不设防，一次争议即伤社区信任。</p>
+<p><strong>质押报告 + 分叉终局（Augur）——不借鉴</strong>：分叉机制理论优雅，但成本极高、判定极慢，Augur 自身的教训是机制过重用户流失。天机学其保证金激励思想，不学其复杂度。</p>
+<p><strong>按社交数据与任务刷量发奖励——不借鉴</strong>：任务型增长已被行业验证会招来机器人与批量账号，数据失真且反噬信誉。天机奖励只发给流动性、选题与判定三类真实贡献。</p>
+<p><strong>中心化判定委员会终局（Kalshi）——仅作早期过渡</strong>：Kalshi 以条款先行 + 委员会兜底成立，但其前提是监管框架下的机构信誉。天机积分阶段以版主与社区审核复核过渡，平台阶段升级为代币持有者投票，不把最终裁量长期留在运营方手中。</p>
+<h3>6.3 天机的差异化落点</h3>
+<p>综合取舍，天机与同行的差异不在单点机制创新，而在组合与定位：华人议题的选题主权、按中文信息环境设计的判定来源层级、跨时区友好的挑战期、判定信誉的长期公开记录。机制上站在同行验证过的方案之上，差异化来自服务谁、判定什么、信誉如何积累。</p>
+<h2>七、积分系统</h2>
+<p>积分系统是平台上线前的验证层，目标是验证三件事：选题是否有人关心、判定规则是否经得起争议、社区是否能形成持续参与习惯。</p>
+<ul>
+<li><strong>获取</strong>：新用户免费获得初始积分；通过预测正确、创建热门盘口、完成社区任务、连续参与等方式获得更多积分。</li>
+<li><strong>使用</strong>：积分用于模拟盘下注、创建盘口保证金、流动性补贴与判定保证金。</li>
+<li><strong>声誉</strong>：积分余额之外，单独记录预测战绩与校准度。排行榜以校准质量为主指标。</li>
+<li><strong>公开校准</strong>：平台定期公开积分盘的整体校准数据——被定价为 70% 的事件，是否约有 70% 真的发生了。校准度是预测市场专业度的直接证据。</li>
+</ul>
+<p>积分阶段的全部判定流程（提案、挑战、复核、保证金罚没）与平台阶段同构，只是保证金以积分计。机制先在低风险环境跑通，再平移至真钱与链上环境。</p>
+<h2>八、路线图</h2>
+<p>天机按以下阶段推进，每一阶段的产出作为下一阶段的前提，不跳步：</p>
+<p><strong>阶段一：社区预热（进行中）</strong></p>
+<p>运营社区账号，发布时事盘口选题与预测方法论内容，去相关社区互动；聚集第一批关注预测市场与华人议题的用户；验证选题方向与内容形式。</p>
+<p><strong>阶段二：积分模拟盘</strong></p>
+<p>上线积分系统与模拟盘口，开放社区提议选题；跑通判定四要素审核、乐观判定与挑战复核流程；公开校准数据与判定记录。</p>
+<p><strong>阶段三：白皮书与机制定稿</strong></p>
+<p>在积分阶段实测基础上迭代本白皮书，公布判定保证金、做市激励、费用等关键参数；公开征求社区意见。</p>
+<p><strong>阶段四：社区共建与安全准备</strong></p>
+<p>在机制与社区规模具备条件后，启动社区共建安排，包括代币经济细节的公布与讨论、早期参与者的共建方式等。具体形式届时另行公告。本阶段同步完成平台上线前的安全准备（见下）。</p>
+<p><strong>阶段五：平台上线</strong></p>
+<p>上线去中心化预测市场平台：订单簿撮合、链上结算、条件代币、挂单奖励与判定投票逐步开放。平台运营遵守各地区法律法规。</p>
+<h3>安全审计前置</h3>
+<p>同行平台曾因第三方托管的 API 文档站遭入侵、私钥泄露而蒙受用户资产损失——安全短板往往不在核心合约，而在周边基础设施。天机将安全工作前置到上线之前，作为阶段四至阶段五的硬性门槛，未完成不接入真实资金：</p>
+<ol>
+<li><strong>智能合约审计</strong>：结算、条件代币、保证金与激励合约在上线前完成独立第三方审计，审计报告公开；重大问题修复后复审。</li>
+<li><strong>基础设施安全审查</strong>：API、文档站、前端托管、域名与部署流水线纳入审查范围；第三方服务逐项评估权限与数据暴露面。</li>
+<li><strong>密钥管理</strong>：运营密钥采用多签与分级权限，单点私钥不掌握用户资产；密钥轮换与应急冻结流程事前演练。</li>
+<li><strong>漏洞赏金</strong>：上线前开启公开漏洞赏金计划，奖励金额与漏洞等级挂钩，报告渠道与处理时限公开。</li>
+<li><strong>渐进上线</strong>：平台功能分批开放，初期设置参与额度与盘口规模上限，运行稳定后逐步放开；异常情况的暂停与回滚预案事前公布。</li>
+</ol>
+<p>各阶段的时间安排取决于社区增长与开发进度，项目将通过社区渠道同步进展，不预先承诺具体日期。</p>
+<h2>九、风险提示</h2>
+<p>参与天机社区与未来平台前，请充分理解以下风险：</p>
+<ol>
+<li><strong>预测风险</strong>：预测市场价格是概率估计，不是确定性结论。任何下注都可能损失全部投入。积分阶段虽不涉及真实资金，同样应理性参与。</li>
+<li><strong>判定风险</strong>：判定依据预先写明的规则与来源执行，但现实事件可能出现规则未覆盖的情形。边缘情况处理与争议复核机制旨在降低此类风险，不能完全消除。</li>
+<li><strong>流动性风险</strong>：早期盘口流动性有限，价格可能大幅波动，挂单可能无法成交或只能以不利价格成交。</li>
+<li><strong>机制与技术风险</strong>：积分系统与未来平台的智能合约、预言机与撮合系统可能存在漏洞或故障；第三方基础设施（API、文档站、托管服务）同样可能成为攻击入口。项目将通过测试、审计、漏洞赏金与渐进上线降低风险（见第八节），但不保证完全避免。</li>
+<li><strong>抵押品生息风险</strong>：若平台阶段引入抵押品生息（见 3.6），开启该功能的参与者额外承担第三方借贷协议的智能合约风险、流动性挤兑与赎回延迟风险，收益随市场浮动且不作任何承诺。</li>
+<li><strong>政策与合规风险</strong>：预测市场与代币发行在不同地区的法律定性不同，且可能变化。平台运营将遵守各地区法律法规，相关安排可能因此调整。</li>
+<li><strong>项目推进风险</strong>：路线图为当前规划，实际进度受社区增长、开发资源与外部环境影响，阶段目标可能延期、调整或取消。代币相关安排以届时正式公告为准，本文不构成发行承诺。</li>
+<li><strong>信息风险</strong>：社区讨论中的观点与概率判断来自参与者个人，不代表项目立场。参与者应独立核实判定来源与事件信息。</li>
+</ol>
+<hr>
+<p>*天机 TIANJI —— 华人议题，华人开盘。*</p></article>
+<article id="en" style="display:none"><h1>TIANJI Whitepaper</h1>
+<p><strong>A Global Chinese Prediction Community and Decentralized Prediction Market</strong></p>
+<p>Version: v0.2</p>
+<p>Date: December 2026</p>
+<blockquote><p>This document explains TIANJI&#x27;s positioning, product design, and mechanism framework to the community. Parameters, timelines, and mechanism details may change with community discussion and development progress; changes will be shared through public channels. This document is not investment advice and promises no returns. Data on peer platforms cited here come from their public disclosures (as of December 2026) and are for mechanism reference only; they are not an evaluation or endorsement of any third-party project.</p></blockquote>
+<blockquote><p><strong>v0.2 revision notes:</strong> Building on v0.1, this version systematically references the publicly disclosed whitepapers and token models of recent peer platforms (Opinion, predict.fun, Limitless, etc.), adds a section on &quot;Peer Mechanism References and Trade-offs,&quot; changes tokenomics to a reference-range framework, adds reference parameters for challenge bonds in the resolution mechanism, adds an optional collateral-yield design with risk disclosure, and moves security auditing earlier in the roadmap.</p></blockquote>
+<hr>
+<h2>1. Summary</h2>
+<p>TIANJI is a prediction market project for the global Chinese community. Its premise is simple: topics Chinese people care about should be opened by Chinese people and priced by Chinese people.</p>
+<p>Markets on mainstream prediction platforms have long centered on US politics, sports, and macro topics. The questions the Chinese community discusses every day — the direction of China-US relations, progress in China&#x27;s AI industry, platform-economy policy, exchange rates and asset prices, tech product competition, cultural and everyday events — either have no market on existing platforms or only scattered markets with vague rules. Discussion stays at the level of opinions and cannot be distilled into verifiable probabilities, nor can it test whose judgment is more accurate.</p>
+<p>TIANJI aims to fill that gap. The project advances in stages: first gathering users through community content and topic discussion, then validating topics and resolution mechanisms with a points-based simulated market, then publishing and iterating this whitepaper, and gradually launching a decentralized prediction market platform on the basis of community co-building.</p>
+<p>TIANJI&#x27;s mechanism design is built on research into the public rules and practices of existing prediction markets, adopting their mature parts and avoiding their known problems. Three core principles:</p>
+<ol>
+<li><strong>Resolution rules first.</strong> Every market&#x27;s resolution criteria, resolution sources, and deadline are fixed before it opens, with edge-case handling stated in advance. Rules are the contract; their fundamental intent does not change after the fact.</li>
+<li><strong>Transparent resolution.</strong> Resolution proposals, evidence, challenges, and reviews are all recorded and open to anyone.</li>
+<li><strong>Incentives for real contribution.</strong> Rewards go to those who provide liquidity, propose good topics, and resolve accurately — not for wash-traded volume.</li>
+</ol>
+<h2>2. Background and Pain Points</h2>
+<h3>2.1 The value of prediction markets</h3>
+<p>At its core, a prediction market lets participants stake real money or points on future events, aggregating dispersed information and judgment into a price. That price is the market&#x27;s collective estimate of the probability an event occurs. Compared with polls, trending lists, and comment-section volume, a costly stance is more honest: being wrong has a price, so the price carries denser information.</p>
+<p>Over the past few years, prediction markets have grown rapidly worldwide, and their topics, liquidity, and resolution mechanisms have matured. But topic supply has a clear structural bias.</p>
+<h3>2.2 The supply gap for Chinese topics</h3>
+<p>On today&#x27;s largest decentralized prediction platform, for example, the vast majority of markets revolve around US elections, Federal Reserve policy, US sports, and crypto asset prices. Even when Chinese users participate, they can only trade on other people&#x27;s topics. The questions the Chinese community actually cares about include, for example:</p>
+<ul>
+<li>Whether China-US trade arrangements will continue, and how tariff policy will adjust;</li>
+<li>Industrial progress in Chinese AI chips and large models;</li>
+<li>Policies and prices directly tied to daily life, such as the platform economy, real estate, and exchange rates;</li>
+<li>Tech company product competition, cultural events, and social issues.</li>
+</ul>
+<p>These questions lack systematic market supply on existing platforms. When related markets do appear, they often draw high interest, showing the demand is real and only the supply has long been missing. Mainstream platforms have recently begun adding Chinese interfaces and Chinese-culture markets, which itself confirms the demand — but control over topic selection and resolution standards still does not rest with the Chinese community. That is exactly what TIANJI aims to fix.</p>
+<h3>2.3 The trust problem of opaque resolution</h3>
+<p>A prediction market&#x27;s trust foundation lies not in its trading interface but in resolution. Participants&#x27; most common worry: rules are written vaguely, and after the event the resolution standard differs from expectations, so they lose without knowing why. The mature-platform consensus is: the title is only the question; the resolution rules are the contract. Resolution criteria, sources, deadlines, and edge-case handling must be fully public before a market opens.</p>
+<p>Resolution sources for Chinese topics have their own particularities: first-hand information on many events comes from Chinese official announcements, Chinese media, and Chinese data institutions. Resolution rule design must face this squarely, specifying source hierarchy and evidence standards rather than simply copying other platforms&#x27; templates.</p>
+<h3>2.4 The cold-start constraint</h3>
+<p>Prediction markets are classic two-sided markets: without counterparties, a market is dead; without markets, users will not come. Launching a real-money platform directly makes cold-start costs extremely high, with no way to accumulate resolution credibility. TIANJI therefore puts community first: first validate demand with content and topic discussion, then validate mechanisms with a points simulated market, and only then enter the platform stage. Each stage&#x27;s output is the entry ticket to the next.</p>
+<h2>3. Product Design</h2>
+<h3>3.1 Positioning</h3>
+<p>TIANJI is positioned as a global Chinese prediction community, with a decentralized prediction market as its final form. Topics cover politics, economics, artificial intelligence, technology, culture, and daily life — the areas Chinese audiences follow. Topic sovereignty is the core differentiator: topics are proposed, discussed, and screened by the community, and resolution standards are designed for the Chinese information environment.</p>
+<h3>3.2 Market types</h3>
+<p>The platform plans to support the following market types, opened gradually by stage:</p>
+<ul>
+<li><strong>Binary markets:</strong> whether an event happens, resolving Yes / No. The most basic type and the easiest for liquidity to gather around; the points stage centers on these.</li>
+<li><strong>Multiple-choice markets:</strong> which of several mutually exclusive outcomes occurs, e.g. candidate lists or ranking contests.</li>
+<li><strong>Numeric-range markets:</strong> which numeric range a result falls into, e.g. quantifiable indicators such as shipments, prices, or box office.</li>
+</ul>
+<h3>3.3 Market creation</h3>
+<p>Market creation follows a &quot;community proposal + rule review + bond constraint&quot; model:</p>
+<ol>
+<li><strong>Proposal:</strong> Community members submit a topic and must fill in the four resolution elements — question, resolution criteria, resolution source, and deadline — and state how edge cases (cancellation, delay, source failure, data revision) are handled. Topics whose four elements cannot be stated clearly do not open.</li>
+<li><strong>Review:</strong> Operations staff and community reviewers check whether the topic is resolvable, sources are reliable, and wording is unambiguous. Review covers rule quality only, not viewpoint or stance.</li>
+<li><strong>Bond:</strong> Creators stake points (tokens in the platform stage) as a creation bond. If a market is ultimately voided for unclear definition, or the creator fails in their resolution duties, the bond is slashed. This borrows Augur&#x27;s validity-bond mechanism to govern low-quality topics at the source.</li>
+<li><strong>Liquidity subsidy:</strong> Creators may inject a subsidy into their market to provide counterparties for early traders, solving the &quot;first trade&quot; problem.</li>
+</ol>
+<p>Creators may trade in markets they created, but must publicly disclose their positions and accept resolution review (see Section 4). Disclosure and review of conflicts of interest are the bottom line of community trust.</p>
+<h3>3.4 Trading mechanism</h3>
+<p>The points stage combines automated market making with limit orders to lower the barrier for new users. The platform stage plans order-book matching with on-chain settlement: each binary market issues &quot;Yes / No&quot; conditional tokens, fully minted as complete sets against collateral; after resolution, winning tokens redeem at face value and losing tokens go to zero. Solvency is guaranteed by collateral locked in the contract, not by the platform&#x27;s balance sheet.</p>
+<p>Fee principle: makers trade free; takers pay. Fees vary with probability — highest near 50%, decreasing toward both ends — the common practice of Polymarket, Kalshi, Opinion, and others. Current-affairs and politics markets may use low fee rates to lower the participation barrier. The points stage charges no fees and relies on points incentives.</p>
+<p>Long-tail markets naturally have thin liquidity, and a pure order book easily produces empty markets. Referencing Limitless&#x27;s hybrid structure, TIANJI&#x27;s platform stage is considering &quot;order book (mainstream markets) + automated market making (long-tail markets)&quot; in parallel: mainstream markets rely on market makers for depth, long-tail markets rely on automated market making to guarantee a counterparty at any time, at the cost of wider spreads. The two types are clearly labeled by mechanism in the interface, and participants choose for themselves.</p>
+<h3>3.5 Community and reputation</h3>
+<p>A prediction community&#x27;s long-term asset is its reputation record. TIANJI will maintain a public prediction track record for every participant: number of markets joined, resolution accuracy, and probability calibration. The platform&#x27;s overall historical resolution accuracy and calibration curve are likewise public. Leaderboards rank by long-term calibration quality rather than short-term profit and loss, to encourage serious judgment over gambling-style bets.</p>
+<h3>3.6 Collateral yield (optional design)</h3>
+<p>In traditional prediction markets, participants&#x27; collateral is locked before resolution and earns nothing; participants bear the capital-occupancy cost themselves. predict.fun routes position collateral through lending protocols (such as Venus) to earn yield, with the platform taking a 10% management fee — a public practice in this direction.</p>
+<p>TIANJI lists this as an <strong>optional design</strong>, to be decided in the platform stage as conditions allow, under these principles:</p>
+<ul>
+<li><strong>Off by default, opt-in:</strong> Participants choose whether their collateral enters the yield channel; for those who do not opt in, collateral is only locked in the settlement contract.</li>
+<li><strong>Transparent yield allocation:</strong> Yield, after the platform management fee, belongs to the participant; fee rates and allocation are public in advance. Yield floats with lending markets; <strong>no yield is promised</strong>.</li>
+<li><strong>Risk isolation:</strong> The yield channel and settlement collateral are managed in separate accounts; if the yield protocol faces liquidity stress or contract problems, the platform can pause the yield channel without affecting settlement.</li>
+</ul>
+<p>Risks that must be stated plainly: once collateral enters a third-party lending protocol, it is additionally exposed to that protocol&#x27;s smart-contract risk, liquidity-run risk (delayed redemption in extreme cases), and yield-volatility risk. Yield is an optimization of capital efficiency, not risk-free return; whether to enable it is each participant&#x27;s own judgment. The points stage does not involve this design.</p>
+<h2>4. Resolution Mechanism</h2>
+<p>The resolution mechanism is the core of TIANJI&#x27;s design. This section covers the composition of resolution rules, source hierarchy, resolution process, and dispute handling.</p>
+<h3>4.1 The four resolution elements</h3>
+<p>Every market must publish the following four items before opening; without all four, it does not open:</p>
+<ol>
+<li><strong>Question:</strong> a precisely stated event, including the subject, the action, and any quantitative threshold.</li>
+<li><strong>Resolution criteria:</strong> what counts as Yes and what counts as No, including partial achievement, time boundaries, and data definitions.</li>
+<li><strong>Resolution source:</strong> which institution or channel&#x27;s information governs (see 4.2).</li>
+<li><strong>Deadline:</strong> by when the event must occur and when resolution begins, with time zone stated.</li>
+</ol>
+<p>Edge-case handling must also be stated in advance: how the market settles if the event is cancelled, delayed beyond the window, the resolution source fails, or data are revised after the fact. Available fallbacks include resolving 50/50, resolving at the last fair market price, or voiding with full refunds. Each market chooses and states its fallback at opening, leaving no room for after-the-fact discretion.</p>
+<h3>4.2 Resolution source hierarchy</h3>
+<p>Resolution sources are tiered by credibility; market rules should specify a primary and a backup source:</p>
+<ol>
+<li><strong>Official sources:</strong> formal announcements and data releases from government agencies, regulators, exchanges, and the institutions involved.</li>
+<li><strong>Institutional data:</strong> formal reports and datasets from authoritative statistical bodies and industry research institutions.</li>
+<li><strong>Mainstream media:</strong> consistent reporting by multiple mainstream outlets, traceable to the original source.</li>
+<li><strong>Community evidence:</strong> publicly verifiable footage, on-chain data, and other primary material, as supplementary evidence.</li>
+</ol>
+<p>If primary and backup sources conflict, the higher tier governs. If sources at the same tier conflict, the market rules&#x27; pre-stated handling applies and the case enters dispute review.</p>
+<h3>4.3 Optimistic resolution process</h3>
+<p>TIANJI uses optimistic resolution, an idea borrowed from UMA&#x27;s Optimistic Oracle; Opinion&#x27;s AI-oracle resolution uses a similar structure: the first resolution result submitted under the rules is assumed correct and takes effect if unchallenged; only the minority of challenged resolutions enter review. Most resolutions thus complete quickly and cheaply, and only disputed ones bear extra time and cost.</p>
+<p>The process:</p>
+<ol>
+<li><strong>Proposal:</strong> Once the resolution window opens, the proposer (in the points stage, the creator or operations-designated personnel; in the platform stage, any participant who stakes a bond) submits the resolution result with evidence links.</li>
+<li><strong>Challenge period:</strong> The proposal enters a public challenge period (provisionally 24 hours in the points stage; tiered by market type in the platform stage, parameters in 4.4). During this period anyone may stake a bond to challenge, attaching counter-evidence or pointing out conflicts between the proposal and the rules.</li>
+<li><strong>Effect or review:</strong> If no one challenges within the period, the resolution takes effect, the proposer&#x27;s bond is returned, and they receive a resolution reward. If challenged, it enters review — in the points stage, moderators and community reviewers decide based on the market rules and evidence; in the platform stage, this upgrades to a token-holder vote, using commit-then-reveal to prevent bandwagon voting.</li>
+<li><strong>Bond allocation:</strong> If review upholds the proposal, the challenger&#x27;s bond is slashed and part rewards the proposer; if review upholds the challenge, the proposer&#x27;s bond is slashed and part rewards the challenger. Supervising resolution itself is rewarded, so wrong proposals always have someone watching.</li>
+</ol>
+<p>On AI-assisted resolution: Opinion uses an AI oracle to generate resolution proposals, backstopped by humans and the challenge mechanism. TIANJI positions AI as an <strong>assistive tool, not the resolving party</strong>: AI may be used for evidence retrieval, source comparison, and proposal drafting, but the party responsible for a resolution proposal must be a bond-staking participant or operations staff. The reason: resolving Chinese topics often involves Chinese-language context, policy wording, and source-hierarchy judgment; responsibility for AI misjudgment cannot be assigned, and bond constraints cannot attach. AI improves efficiency; people and bonds bear responsibility.</p>
+<h3>4.4 Challenge bond parameter reference</h3>
+<p>Bond size determines the cost of attacking resolution: too small, and wrong proposals and frivolous challenges are cheap; too large, and no one will propose or challenge. Public practice offers reference points: UMA/Polymarket resolution proposal bonds are typically a fixed amount (e.g. USD 750 equivalent); Opinion&#x27;s challenge bond is the greater of 1% of the market&#x27;s open interest and 1,000 tokens, with a 2-hour challenge period and a 1:1 reward on successful challenge.</p>
+<p>TIANJI plans a &quot;percentage + floor&quot; hybrid parameter framework, with specific values to be published after points-stage testing and before platform launch:</p>
+<ul>
+<li><strong>Proposal bond:</strong> tied to market size, the greater of a fixed percentage of open interest and a minimum floor; small markets do not lose their constraint from a low percentage, and attack cost on large markets rises with size.</li>
+<li><strong>Challenge bond:</strong> equal to the proposal bond. Challenge cost and proposal cost are symmetric, avoiding one-sided cheap attacks.</li>
+<li><strong>Challenge period length:</strong> 24 hours in the points stage, giving the community ample time to verify evidence; tiered by market type in the platform stage — data markets (clear source, mechanical result) may shorten to a few hours, event markets keep a longer window. Too short a challenge period leaves a cross-time-zone community no time to react, a reality a global Chinese community must account for.</li>
+<li><strong>Reward ratio:</strong> the winner, besides bond return, receives part of the loser&#x27;s bond (referencing the public-practice 1:1 cap framework), with the rest entering the resolution reward pool. The reward cap is tied to bond size to prevent small-stake reward farming.</li>
+</ul>
+<h3>4.5 Rule clarifications</h3>
+<p>If a situation arises after opening that the rules did not foresee, the platform may publish a rule clarification (supplementary note), but a clarification may only interpret the original rules, not change the question&#x27;s fundamental intent, and must be publicly recorded with its publication time. In resolution and review, clarifications and original rules together form the basis.</p>
+<h3>4.6 Resolution records</h3>
+<p>Every market&#x27;s full resolution process is publicly checkable: proposer, proposal time, evidence links, challenge records, review conclusion and reasoning. Resolution credibility records are kept long-term from the first market onward; they are the main basis on which the community and future participants assess TIANJI&#x27;s trustworthiness.</p>
+<h2>5. Liquidity and Incentives</h2>
+<h3>5.1 Liquidity principle</h3>
+<p>In the cold-start stage, the core problem is not trading volume but market quality: a new user entering a market and seeing deep, tight two-sided quotes will participate; seeing an empty market or a huge spread, they leave immediately. TIANJI&#x27;s incentive design therefore follows one principle: <strong>subsidize market quality, not trading volume.</strong></p>
+<p>Rewarding by trading volume or social data attracts bots and bulk accounts — good-looking data without real users, the proven lesson of task-based growth models. TIANJI&#x27;s rewards go only to three kinds of real contribution: providing liquidity, proposing high-quality topics, and resolving accurately. predict.fun directing points mainly to liquidity providers points the same way.</p>
+<h3>5.2 Market-making incentives</h3>
+<p>The platform stage plans resting-order rewards: participants place limit orders in designated markets and are scored by their quote&#x27;s distance from the midpoint, order size, and two-sidedness, sharing that market&#x27;s reward pool. Two-sided quotes and tighter spreads score higher; one-sided quotes are heavily discounted. The scoring method borrows Polymarket&#x27;s quadratic-scoring idea, with specific parameters published before platform launch.</p>
+<p>Part of taker fees will be rebated to makers, forming a loop of &quot;fees → rebates → tighter spreads → more participants.&quot; The points stage simulates the same logic with points rewards, validating parameters before carrying them to the platform stage.</p>
+<h3>5.3 Creation incentives</h3>
+<p>High-quality topics are the source of liquidity. Creators can earn: creation rewards once a market&#x27;s participant count and liquidity meet targets, and a share of the fees their market generates (platform stage). At the same time, the creation bond constrains low-quality topics (see 3.3). Rewards and constraints in parallel, so those who design rules carefully are rewarded. User-created markets have been validated by platforms such as Limitless as an effective source of long-tail topic supply; TIANJI&#x27;s community-proposal model shares that origin, differing in stricter four-element review.</p>
+<h3>5.4 Resolution incentives</h3>
+<p>Accurate proposals and successful challenges both earn rewards, sourced from slashed bonds and the platform resolution reward pool. Resolution contributions count toward personal reputation records.</p>
+<h3>5.5 Tokenomics reference framework</h3>
+<p>The platform stage plans a community token for: resolution and creation bonds, governance voting, liquidity and resolution incentives, fee sharing, and similar uses. Referencing Limitless&#x27;s whitepaper positioning, the TIANJI token&#x27;s role is an <strong>ecosystem coordination asset</strong> — connecting platform fees, incentive allocation, and governance participation — rather than a mere trading chip.</p>
+<p>The table below shows peer platforms&#x27; publicly disclosed allocation structures (as of December 2026), as a reference frame for TIANJI&#x27;s allocation design:</p>
+<div class="tbl"><table><thead><tr><th>Allocation</th><th>Opinion</th><th>predict.fun</th></tr></thead><tbody>
+<tr><td>Community/ecosystem (incl. airdrop, incentives)</td><td>Airdrop 23.5% + ecosystem incentives 11.1% + marketing 8.9%</td><td>Ecosystem community 51.95%</td></tr>
+<tr><td>Investors/early supporters</td><td>23%</td><td>26.05%</td></tr>
+<tr><td>Team/core contributors</td><td>19.5% (incl. advisors)</td><td>10%</td></tr>
+<tr><td>Foundation/treasury</td><td>12%</td><td>8%</td></tr>
+<tr><td>Market making/liquidity</td><td>2%</td><td>4%</td></tr>
+<tr><td>Initial circulating share at launch</td><td>~19.85%</td><td>~16%</td></tr>
+<tr><td>Team and investor lock-up</td><td>12-month lock, then 24-month linear release</td><td>24-month lock, then 36-month linear release</td></tr>
+</tbody></table></div>
+<p>Based on this reference, TIANJI token allocation follows these framework principles (design ranges, not an issuance commitment):</p>
+<ol>
+<li><strong>A full community share:</strong> community- and ecosystem-related allocation (airdrop, liquidity incentives, creation and resolution incentives, community co-building) combined is the largest single item, with a reference range of 40–50% of total supply. Rationale: a prediction market&#x27;s value comes from participants&#x27; topics, liquidity, and resolution contributions, and the allocation structure should match the source of value; projects with too low a community share struggle to sustain real participation after cold start.</li>
+<li><strong>Long lock-ups for team and investors:</strong> team and early-supporter shares do not circulate at launch; lock-up periods reference peer practice (starting at 12–24 months), followed by multi-year linear release. Lock-up arrangements are fully public before issuance and verifiable on-chain.</li>
+<li><strong>Low initial circulation:</strong> the initial circulating share references the peer range (roughly 10–20%), and the circulating portion is mainly community incentives and market-making liquidity, avoiding concentrated sell pressure at launch.</li>
+<li><strong>Incentive release tied to real contribution:</strong> the community share is not distributed all at once but released in stages against real behavior — liquidity provision, topic creation, resolution contribution; social-data farming does not count.</li>
+</ol>
+<p>The token&#x27;s specific issuance method, total supply, final allocation ratios, and release schedule will be announced separately during the community co-building stage and opened to community discussion; this document states framework principles only, makes no issuance commitment, and involves no price expectations.</p>
+<p>Points in the points stage are non-redeemable and non-transferable, used only for simulated-market participation, reputation records, and community activities. If there is any linkage arrangement between points and a future token, its rules will be published in advance; there will be no after-the-fact retroactive promises.</p>
+<h2>6. Peer Mechanism References and Trade-offs</h2>
+<p>TIANJI does not reinvent validated mechanisms, nor copy designs that do not fit its positioning. This section explains, item by item, what it borrows from peers&#x27; public mechanisms, what it declines or modifies, and why. Reference platforms include mature ones — Polymarket, Kalshi, Manifold, Augur — and recent ones with publicly disclosed whitepapers and token models: Opinion, predict.fun, and Limitless.</p>
+<h3>6.1 What we borrow</h3>
+<p><strong>Resolution rules first (Polymarket / Kalshi):</strong> the title is the question, the rules are the contract; resolution criteria, sources, deadlines, and edge-case handling are fixed before opening. This is industry consensus; TIANJI&#x27;s four resolution elements derive from it, refined with a source hierarchy for the Chinese information environment.</p>
+<p><strong>Optimistic resolution + bond challenges (UMA / Opinion):</strong> proposals are assumed correct and take effect unchallenged; only disputes escalate to review. Opinion&#x27;s challenge bond — the greater of 1% of open interest and a fixed floor, with 1:1 rewards on successful challenge — directly informs TIANJI&#x27;s parameter framework in 4.4. Rationale: resolution cost scales with dispute rate, suiting a smooth upgrade from points market to platform stage.</p>
+<p><strong>Resting-order rewards scored by market quality (Polymarket):</strong> quadratic scoring by distance from midpoint, size, and two-sidedness, subsidizing tight two-sided depth rather than volume. Rationale: cold start buys market quality; volume incentives only attract bots.</p>
+<p><strong>Makers free, takers on dynamic fees (Polymarket / Kalshi / Opinion):</strong> makers trade free; taker fees peak near 50% probability and decrease toward both ends. Rationale: makers provide liquidity, and charging them drives them away; the fee structure matches uncertainty.</p>
+<p><strong>Creation bonds governing topics (Augur):</strong> opening a market stakes a bond, slashed if the topic is voided for unclear definition. Rationale: govern low-quality topics at the source, with the cost borne by whoever creates the problem.</p>
+<p><strong>Points simulated-market cold start (Manifold):</strong> free points, community-proposed topics, creator-subsidized liquidity, public calibration. Rationale: a real-money platform&#x27;s cold start is extremely costly; the points stage first validates topics and resolution credibility.</p>
+<p><strong>Full community share, long lock-ups, low initial circulation (predict.fun / Opinion):</strong> predict.fun&#x27;s ecosystem community is 51.95%, team and early supporters lock 24 months then release linearly over 36 months, with ~16% circulating at launch; Opinion&#x27;s airdrop plus ecosystem incentives exceed 30%, with investors and team locking 12 months then releasing linearly over 24 months. Rationale: allocation structure matches the source of value, and lock-ups with low circulation suppress launch sell pressure (see 5.5).</p>
+<p><strong>Points mainly to liquidity providers (predict.fun):</strong> incentives point at real liquidity rather than trading volume, consistent with the principle in 5.1.</p>
+<p><strong>Hybrid trading structure (Limitless):</strong> off-chain order-book matching plus on-chain settlement for speed and solvency transparency, with automated market making supplementing long-tail markets. Rationale: Chinese topics have a pronounced long tail, and a pure order book would leave many empty markets (see 3.4).</p>
+<p><strong>User-created markets (Limitless / Manifold):</strong> community-proposed and community-created markets are a validated source of long-tail topic supply. TIANJI adds four-element review on top, stricter than fully open creation.</p>
+<p><strong>Token as ecosystem coordination asset (Limitless):</strong> connecting fees, incentives, and governance rather than serving as a mere chip (see 5.5).</p>
+<p><strong>Up-front risk disclosure (Limitless):</strong> the whitepaper states smart-contract, oracle, infrastructure, and regulatory risks plainly. Section 8 of TIANJI&#x27;s whitepaper follows this approach, refined for its own stage.</p>
+<h3>6.2 What we decline or modify</h3>
+<p><strong>AI as the resolving party (Opinion) — modified:</strong> Opinion uses an AI oracle to propose resolutions. TIANJI uses AI only for evidence retrieval and proposal assistance; the party responsible for resolution must be a person who stakes a bond (see 4.3). Rationale: responsibility for resolving Chinese-language context and policy wording cannot attach to AI, and bond constraints cannot attach either; one AI misjudgment with no one accountable could destroy community trust in resolution.</p>
+<p><strong>2-hour challenge period (Opinion / UMA) — modified:</strong> mature platforms&#x27; 2-hour challenge period serves high-frequency trading and fast settlement. TIANJI uses 24 hours in the points stage and tiers by type in the platform stage. Rationale: a global Chinese community spans time zones; too short a challenge period strips half the planet&#x27;s community of its chance to verify. Early on, TIANJI competes on resolution credibility, not settlement speed.</p>
+<p><strong>Collateral yield on by default (predict.fun) — modified to optional:</strong> yield improves capital efficiency but exposes settlement collateral to a third-party lending protocol&#x27;s contract and liquidity risks. TIANJI makes it off-by-default, opt-in, with risk isolation (see 3.6). Rationale: the trust foundation is certainty of solvency; capital efficiency is a secondary optimization.</p>
+<p><strong>Creator self-resolution (Manifold) — not borrowed:</strong> creators resolving their own markets is Manifold&#x27;s main source of complaints. TIANJI creators may propose, but proposals must pass the challenge period and review, with positions publicly disclosed. Rationale: undefended conflicts of interest mean one dispute wounds community trust.</p>
+<p><strong>Staked reports + fork endgame (Augur) — not borrowed:</strong> the fork mechanism is theoretically elegant but extremely costly and slow to resolve; Augur&#x27;s own lesson is that overly heavy mechanisms lose users. TIANJI learns its bond-incentive idea, not its complexity.</p>
+<p><strong>Rewards for social-data and task farming — not borrowed:</strong> task-based growth has been proven to attract bots and bulk accounts, distorting data and backfiring on credibility. TIANJI rewards only liquidity, topics, and resolution — three kinds of real contribution.</p>
+<p><strong>Centralized resolution committee as endgame (Kalshi) — early transition only:</strong> Kalshi works on terms-first plus committee backstop, but its premise is institutional credibility under a regulatory framework. TIANJI transitions with moderator and community-reviewer review in the points stage and upgrades to token-holder voting in the platform stage, rather than leaving final discretion with the operator long-term.</p>
+<h3>6.3 TIANJI&#x27;s differentiation</h3>
+<p>Taken together, TIANJI&#x27;s difference from peers is not single-point mechanism innovation but combination and positioning: topic sovereignty for Chinese subjects, a resolution source hierarchy designed for the Chinese information environment, cross-time-zone-friendly challenge periods, and long-term public records of resolution credibility. Mechanically it stands on peer-validated solutions; the differentiation comes from whom it serves, what it resolves, and how credibility accumulates.</p>
+<h2>7. Points System</h2>
+<p>The points system is the validation layer before platform launch, aiming to verify three things: whether topics interest anyone, whether resolution rules withstand disputes, and whether the community can form sustained participation habits.</p>
+<ul>
+<li><strong>Earning:</strong> new users receive free initial points; more points come from predicting correctly, creating popular markets, completing community tasks, and sustained participation.</li>
+<li><strong>Use:</strong> points are used for simulated-market bets, market-creation bonds, liquidity subsidies, and resolution bonds.</li>
+<li><strong>Reputation:</strong> beyond points balance, prediction track record and calibration are recorded separately. Leaderboards use calibration quality as the primary metric.</li>
+<li><strong>Public calibration:</strong> the platform regularly publishes the points market&#x27;s overall calibration data — whether events priced at 70% actually happen about 70% of the time. Calibration is direct evidence of a prediction market&#x27;s professionalism.</li>
+</ul>
+<p>The points stage&#x27;s full resolution process (proposal, challenge, review, bond slashing) is isomorphic with the platform stage, except bonds are denominated in points. Mechanisms first run in a low-risk environment, then carry over to real money and on-chain.</p>
+<h2>8. Roadmap</h2>
+<p>TIANJI advances through the following stages, each stage&#x27;s output a precondition for the next, with no skipped steps:</p>
+<p><strong>Stage 1: Community warm-up (in progress)</strong></p>
+<p>Operate community accounts, publish current-affairs market topics and prediction-methodology content, engage in related communities; gather the first users who follow prediction markets and Chinese topics; validate topic direction and content formats.</p>
+<p><strong>Stage 2: Points simulated market</strong></p>
+<p>Launch the points system and simulated markets, open community topic proposals; run the four-element review, optimistic resolution, and challenge-review process end to end; publish calibration data and resolution records.</p>
+<p><strong>Stage 3: Whitepaper and mechanism finalization</strong></p>
+<p>Iterate this whitepaper on the basis of points-stage testing, publish key parameters such as resolution bonds, market-making incentives, and fees; publicly solicit community input.</p>
+<p><strong>Stage 4: Community co-building and security preparation</strong></p>
+<p>Once mechanisms and community scale are ready, begin community co-building arrangements, including publication and discussion of tokenomics details and how early participants co-build. Specific forms will be announced at the time. This stage also completes pre-launch security preparation (below).</p>
+<p><strong>Stage 5: Platform launch</strong></p>
+<p>Launch the decentralized prediction market platform: order-book matching, on-chain settlement, conditional tokens, resting-order rewards, and resolution voting opening gradually. Platform operations comply with laws and regulations in each region.</p>
+<h3>Security auditing moved earlier</h3>
+<p>Peer platforms have suffered user-asset losses from intrusions into third-party-hosted API documentation sites and private-key leaks — security weak points often lie not in core contracts but in surrounding infrastructure. TIANJI moves security work before launch as a hard gate between Stages 4 and 5; real funds are not connected until it is complete:</p>
+<ol>
+<li><strong>Smart-contract audits:</strong> settlement, conditional-token, bond, and incentive contracts complete independent third-party audits before launch, with reports public; major issues are re-audited after fixes.</li>
+<li><strong>Infrastructure security review:</strong> APIs, documentation sites, front-end hosting, domains, and deployment pipelines are in scope; third-party services are assessed item by item for permissions and data exposure.</li>
+<li><strong>Key management:</strong> operational keys use multi-signature and tiered permissions; no single private key controls user assets; key rotation and emergency-freeze procedures are rehearsed in advance.</li>
+<li><strong>Bug bounty:</strong> a public bug bounty opens before launch, with rewards tied to vulnerability severity and reporting channels and handling timelines public.</li>
+<li><strong>Gradual launch:</strong> platform features open in batches, with initial participation limits and market-size caps, relaxed gradually once operations are stable; pause and rollback plans for anomalies are published in advance.</li>
+</ol>
+<p>Stage timing depends on community growth and development progress; the project will share progress through community channels and does not pre-commit to specific dates.</p>
+<h2>9. Risk Disclosure</h2>
+<p>Before joining the TIANJI community and future platform, please fully understand the following risks:</p>
+<ol>
+<li><strong>Prediction risk:</strong> prediction market prices are probability estimates, not certainties. Any bet can lose its entire stake. The points stage involves no real funds but should still be approached rationally.</li>
+<li><strong>Resolution risk:</strong> resolution follows pre-stated rules and sources, but real events may present situations the rules do not cover. Edge-case handling and dispute review aim to reduce this risk, not eliminate it.</li>
+<li><strong>Liquidity risk:</strong> early markets have limited liquidity; prices may swing sharply, and resting orders may not fill or may fill only at unfavorable prices.</li>
+<li><strong>Mechanism and technical risk:</strong> the points system&#x27;s and future platform&#x27;s smart contracts, oracles, and matching systems may contain vulnerabilities or faults; third-party infrastructure (APIs, documentation sites, hosting services) can likewise become attack entry points. The project reduces risk through testing, audits, bug bounties, and gradual launch (see Section 8) but does not guarantee complete avoidance.</li>
+<li><strong>Collateral-yield risk:</strong> if the platform stage introduces collateral yield (see 3.6), participants who enable it additionally bear the third-party lending protocol&#x27;s smart-contract risk, liquidity-run and redemption-delay risk; yield floats with the market and is in no way promised.</li>
+<li><strong>Policy and compliance risk:</strong> the legal characterization of prediction markets and token issuance differs across regions and may change. Platform operations will comply with laws and regulations in each region, and related arrangements may adjust accordingly.</li>
+<li><strong>Project-progress risk:</strong> the roadmap is current planning; actual progress is affected by community growth, development resources, and the external environment, and stage goals may be delayed, adjusted, or cancelled. Token-related arrangements follow formal announcements at the time; this document is not an issuance commitment.</li>
+<li><strong>Information risk:</strong> views and probability judgments in community discussion come from individual participants and do not represent the project&#x27;s position. Participants should independently verify resolution sources and event information.</li>
+</ol>
+<hr>
+<p>*TIANJI — Chinese topics, opened by Chinese people.*</p></article>
+</div><script>function setLang(l){document.getElementById('zh').style.display=l=='zh'?'':'none';document.getElementById('en').style.display=l=='en'?'':'none';document.getElementById('bzh').className=l=='zh'?'on':'';document.getElementById('ben').className=l=='en'?'on':'';document.documentElement.lang=l=='zh'?'zh-CN':'en';window.scrollTo(0,0)}
+if(new URLSearchParams(location.search).get('lang')=='en')setLang('en');</script></body></html>
